@@ -1,0 +1,216 @@
+{
+ "date": "2026-12-23",
+ "updated_at": "2026-12-23T00:47:23+07:00",
+ "repos": [
+  {
+   "rank": 1,
+   "name": "NVIDIA/NOCA",
+   "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+   "language": "Python",
+   "stars": 8030,
+   "forks": 733,
+   "gained": 2494,
+   "group": "Công cụ, web & MCP"
+  },
+  {
+   "rank": 2,
+   "name": "google/GNM",
+   "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+   "language": "Python",
+   "stars": 8014,
+   "forks": 717,
+   "gained": 2300,
+   "group": "Ngoài chủ đề agent"
+  },
+  {
+   "rank": 3,
+   "name": "deepseek-ai/3FS",
+   "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+   "language": "C++",
+   "stars": 12029,
+   "forks": 1288,
+   "gained": 568,
+   "group": "Ngoài chủ đề agent"
+  },
+  {
+   "rank": 4,
+   "name": "kalil0321/reverse-api-engineer",
+   "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+   "language": "Python",
+   "stars": 7380,
+   "forks": 755,
+   "gained": 457,
+   "group": "Coding agent"
+  },
+  {
+   "rank": 5,
+   "name": "google/skills",
+   "description": "Agent Skills for Google products and technologies",
+   "language": "Python",
+   "stars": 26625,
+   "forks": 2229,
+   "gained": 109,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 6,
+   "name": "sickn33/agentic-awesome-skills",
+   "description": "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+   "language": "Python",
+   "stars": 54148,
+   "forks": 7770,
+   "gained": 826,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 7,
+   "name": "HKUDS/Vibe-Trading",
+   "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+   "language": "Python",
+   "stars": 42274,
+   "forks": 6743,
+   "gained": 829,
+   "group": "Agent khác"
+  },
+  {
+   "rank": 8,
+   "name": "NVIDIA/garak",
+   "description": "the LLM vulnerability scanner",
+   "language": "Python",
+   "stars": 12392,
+   "forks": 1869,
+   "gained": 1024,
+   "group": "Agent khác"
+  },
+  {
+   "rank": 9,
+   "name": "google-research/harness2",
+   "description": "",
+   "language": "Python",
+   "stars": 32148,
+   "forks": 3187,
+   "gained": 516,
+   "group": "Coding agent"
+  },
+  {
+   "rank": 10,
+   "name": "alibaba/open-code-review",
+   "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+   "language": "Go",
+   "stars": 59899,
+   "forks": 4647,
+   "gained": 55,
+   "group": "Agent khác"
+  },
+  {
+   "rank": 11,
+   "name": "openhackai/OpenHack",
+   "description": "The #1 Open Source Pentest Harness",
+   "language": "TypeScript",
+   "stars": 4753,
+   "forks": 742,
+   "gained": 1088,
+   "group": "Coding agent"
+  },
+  {
+   "rank": 12,
+   "name": "MengTo/Skills",
+   "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+   "language": "HTML",
+   "stars": 13005,
+   "forks": 1388,
+   "gained": 918,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 13,
+   "name": "1jehuang/jcode",
+   "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+   "language": "Rust",
+   "stars": 23673,
+   "forks": 2774,
+   "gained": 336,
+   "group": "Điều phối nhiều agent"
+  },
+  {
+   "rank": 14,
+   "name": "twbs/bootstrap",
+   "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+   "language": "JavaScript",
+   "stars": 175314,
+   "forks": 78671,
+   "gained": 16,
+   "group": "Ngoài chủ đề agent"
+  },
+  {
+   "rank": 15,
+   "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+   "language": "Python",
+   "stars": 167027,
+   "forks": 17487,
+   "gained": 415,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 16,
+   "name": "fastrepl/anarlog",
+   "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+   "language": "Rust",
+   "stars": 13089,
+   "forks": 996,
+   "gained": 803,
+   "group": "Ngoài chủ đề agent"
+  },
+  {
+   "rank": 17,
+   "name": "earendil-works/pi",
+   "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+   "language": "TypeScript",
+   "stars": 128426,
+   "forks": 16700,
+   "gained": 310,
+   "group": "Coding agent"
+  },
+  {
+   "rank": 18,
+   "name": "Jakubantalik/transitions.dev",
+   "description": "UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow.",
+   "language": "HTML",
+   "stars": 7338,
+   "forks": 353,
+   "gained": 110,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 19,
+   "name": "vitejs/vite",
+   "description": "Next generation frontend tooling. It's fast!",
+   "language": "TypeScript",
+   "stars": 84711,
+   "forks": 9470,
+   "gained": 32,
+   "group": "Ngoài chủ đề agent"
+  },
+  {
+   "rank": 20,
+   "name": "Leonxlnx/cinetic",
+   "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+   "language": "TypeScript",
+   "stars": 10166,
+   "forks": 629,
+   "gained": 1932,
+   "group": "Coding agent"
+  },
+  {
+   "rank": 21,
+   "name": "hacksider/Deep-Live-Cam",
+   "description": "real time face swap and one-click video deepfake with only a single image",
+   "language": "Python",
+   "stars": 100488,
+   "forks": 14734,
+   "gained": 412,
+   "group": "Ngoài chủ đề agent"
+  }
+ ]
+}
