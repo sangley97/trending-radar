@@ -1,0 +1,57 @@
+[
+ {
+  "id": "security",
+  "name": "Bảo mật & pentest",
+  "about": "Kiểm thử xâm nhập, săn lỗi, phân tích lỗ hổng bằng AI."
+ },
+ {
+  "id": "design",
+  "name": "Thiết kế & media",
+  "about": "Giao diện, design system, ảnh, video, phim làm bằng AI hoặc agent."
+ },
+ {
+  "id": "orchestration",
+  "name": "Điều phối nhiều agent",
+  "about": "Chạy song song, chia việc, quản lý cả đội agent."
+ },
+ {
+  "id": "memory",
+  "name": "Bộ nhớ & ngữ cảnh",
+  "about": "Bộ nhớ lâu dài, quản lý context window, RAG, đồ thị tri thức."
+ },
+ {
+  "id": "skills",
+  "name": "Skill & plugin",
+  "about": "Skill, plugin, subagent, prompt cài thêm cho agent có sẵn."
+ },
+ {
+  "id": "tools",
+  "name": "Công cụ & MCP",
+  "about": "MCP server, trình duyệt cho agent, cào web, CLI để agent dùng."
+ },
+ {
+  "id": "coding",
+  "name": "Agent lập trình",
+  "about": "Agent viết code, review code và công cụ điều khiển Claude Code, Codex, Cursor..."
+ },
+ {
+  "id": "framework",
+  "name": "Framework xây agent",
+  "about": "Thư viện, SDK để tự lập trình agent và ứng dụng LLM."
+ },
+ {
+  "id": "models",
+  "name": "Model & hạ tầng AI",
+  "about": "Model, tinh chỉnh, huấn luyện và hạ tầng để chạy AI."
+ },
+ {
+  "id": "ai-other",
+  "name": "AI & agent khác",
+  "about": "Dự án AI hoặc agent không thuộc các nhóm trên."
+ },
+ {
+  "id": "other",
+  "name": "Ngoài AI",
+  "about": "Repo trending không liên quan đến AI."
+ }
+]

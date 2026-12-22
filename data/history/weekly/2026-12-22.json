@@ -10,7 +10,7 @@
    "stars": 10055,
    "forks": 622,
    "gained": 6203,
-   "group": "Coding agent"
+   "group": "design"
   },
   {
    "rank": 2,
@@ -20,7 +20,7 @@
    "stars": 12748,
    "forks": 1491,
    "gained": 3891,
-   "group": "Ngoài chủ đề agent"
+   "group": "skills"
   },
   {
    "rank": 3,
@@ -30,7 +30,7 @@
    "stars": 75057,
    "forks": 7269,
    "gained": 4857,
-   "group": "Agent khác"
+   "group": "coding"
   },
   {
    "rank": 4,
@@ -40,7 +40,7 @@
    "stars": 22378,
    "forks": 3779,
    "gained": 8514,
-   "group": "Agent khác"
+   "group": "security"
   },
   {
    "rank": 5,
@@ -50,7 +50,7 @@
    "stars": 11991,
    "forks": 1286,
    "gained": 830,
-   "group": "Ngoài chủ đề agent"
+   "group": "models"
   },
   {
    "rank": 6,
@@ -60,7 +60,7 @@
    "stars": 3720,
    "forks": 404,
    "gained": 2750,
-   "group": "Ngoài chủ đề agent"
+   "group": "other"
   },
   {
    "rank": 7,
@@ -70,7 +70,7 @@
    "stars": 32522,
    "forks": 1080,
    "gained": 11237,
-   "group": "Ngoài chủ đề agent"
+   "group": "other"
   },
   {
    "rank": 8,
@@ -80,7 +80,7 @@
    "stars": 7709,
    "forks": 768,
    "gained": 2247,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 9,
@@ -90,7 +90,7 @@
    "stars": 24266,
    "forks": 2366,
    "gained": 9060,
-   "group": "Ngoài chủ đề agent"
+   "group": "other"
   },
   {
    "rank": 10,
@@ -100,7 +100,7 @@
    "stars": 13034,
    "forks": 995,
    "gained": 2079,
-   "group": "Ngoài chủ đề agent"
+   "group": "ai-other"
   },
   {
    "rank": 11,
@@ -110,7 +110,7 @@
    "stars": 355235,
    "forks": 30073,
    "gained": 7815,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 12,
@@ -120,7 +120,7 @@
    "stars": 66524,
    "forks": 11686,
    "gained": 2104,
-   "group": "Ngoài chủ đề agent"
+   "group": "ai-other"
   },
   {
    "rank": 13,
@@ -130,7 +130,7 @@
    "stars": 54097,
    "forks": 7767,
    "gained": 1921,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 14,
@@ -140,7 +140,7 @@
    "stars": 15686,
    "forks": 2628,
    "gained": 3261,
-   "group": "Ngoài chủ đề agent"
+   "group": "other"
   },
   {
    "rank": 15,
@@ -150,7 +150,7 @@
    "stars": 16368,
    "forks": 3354,
    "gained": 1794,
-   "group": "Công cụ, web & MCP"
+   "group": "security"
   },
   {
    "rank": 16,
@@ -160,7 +160,7 @@
    "stars": 42209,
    "forks": 6738,
    "gained": 1452,
-   "group": "Agent khác"
+   "group": "ai-other"
   }
  ]
 }

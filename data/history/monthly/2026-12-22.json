@@ -10,7 +10,7 @@
    "stars": 49492,
    "forks": 17834,
    "gained": 34294,
-   "group": "Ngoài chủ đề agent"
+   "group": "security"
   },
   {
    "rank": 2,
@@ -20,7 +20,7 @@
    "stars": 12749,
    "forks": 1491,
    "gained": 4655,
-   "group": "Ngoài chủ đề agent"
+   "group": "skills"
   },
   {
    "rank": 3,
@@ -30,7 +30,7 @@
    "stars": 40327,
    "forks": 3507,
    "gained": 25257,
-   "group": "Skill & cấu hình"
+   "group": "security"
   },
   {
    "rank": 4,
@@ -40,7 +40,7 @@
    "stars": 49585,
    "forks": 11183,
    "gained": 7051,
-   "group": "Ngoài chủ đề agent"
+   "group": "models"
   },
   {
    "rank": 5,
@@ -50,7 +50,7 @@
    "stars": 204353,
    "forks": 13256,
    "gained": 70792,
-   "group": "Điều phối nhiều agent"
+   "group": "orchestration"
   },
   {
    "rank": 6,
@@ -60,7 +60,7 @@
    "stars": 86689,
    "forks": 7723,
    "gained": 15040,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 7,
@@ -70,7 +70,7 @@
    "stars": 144183,
    "forks": 15491,
    "gained": 15657,
-   "group": "Coding agent"
+   "group": "design"
   },
   {
    "rank": 8,
@@ -80,7 +80,7 @@
    "stars": 108479,
    "forks": 18027,
    "gained": 39454,
-   "group": "Coding agent"
+   "group": "coding"
   },
   {
    "rank": 9,
@@ -90,7 +90,7 @@
    "stars": 43866,
    "forks": 2888,
    "gained": 9475,
-   "group": "Coding agent"
+   "group": "memory"
   },
   {
    "rank": 10,
@@ -100,7 +100,7 @@
    "stars": 27109,
    "forks": 2954,
    "gained": 9011,
-   "group": "Ngoài chủ đề agent"
+   "group": "skills"
   },
   {
    "rank": 11,
@@ -110,7 +110,7 @@
    "stars": 12964,
    "forks": 1384,
    "gained": 4143,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 12,
@@ -120,7 +120,7 @@
    "stars": 75311,
    "forks": 6803,
    "gained": 13616,
-   "group": "Agent khác"
+   "group": "tools"
   },
   {
    "rank": 13,
@@ -130,7 +130,7 @@
    "stars": 18712,
    "forks": 1658,
    "gained": 7539,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 14,
@@ -140,7 +140,7 @@
    "stars": 31968,
    "forks": 4271,
    "gained": 12331,
-   "group": "Skill & cấu hình"
+   "group": "design"
   },
   {
    "rank": 15,
@@ -150,7 +150,7 @@
    "stars": 210808,
    "forks": 24610,
    "gained": 12731,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 16,
@@ -160,7 +160,7 @@
    "stars": 342203,
    "forks": 30326,
    "gained": 21084,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 17,
@@ -170,7 +170,7 @@
    "stars": 111974,
    "forks": 10515,
    "gained": 24240,
-   "group": "Coding agent"
+   "group": "design"
   }
  ]
 }

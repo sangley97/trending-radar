@@ -10,7 +10,7 @@
    "stars": 7778,
    "forks": 718,
    "gained": 2494,
-   "group": "Công cụ, web & MCP"
+   "group": "tools"
   },
   {
    "rank": 2,
@@ -20,7 +20,7 @@
    "stars": 7924,
    "forks": 706,
    "gained": 2300,
-   "group": "Ngoài chủ đề agent"
+   "group": "ai-other"
   },
   {
    "rank": 3,
@@ -30,7 +30,7 @@
    "stars": 11992,
    "forks": 1286,
    "gained": 568,
-   "group": "Ngoài chủ đề agent"
+   "group": "models"
   },
   {
    "rank": 4,
@@ -40,7 +40,7 @@
    "stars": 7244,
    "forks": 745,
    "gained": 457,
-   "group": "Coding agent"
+   "group": "coding"
   },
   {
    "rank": 5,
@@ -50,7 +50,7 @@
    "stars": 26589,
    "forks": 2229,
    "gained": 109,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 6,
@@ -60,7 +60,7 @@
    "stars": 54099,
    "forks": 7767,
    "gained": 826,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 7,
@@ -70,7 +70,7 @@
    "stars": 42209,
    "forks": 6738,
    "gained": 829,
-   "group": "Agent khác"
+   "group": "ai-other"
   },
   {
    "rank": 8,
@@ -80,7 +80,7 @@
    "stars": 12351,
    "forks": 1865,
    "gained": 1024,
-   "group": "Agent khác"
+   "group": "security"
   },
   {
    "rank": 9,
@@ -90,7 +90,7 @@
    "stars": 32102,
    "forks": 3181,
    "gained": 516,
-   "group": "Coding agent"
+   "group": "coding"
   },
   {
    "rank": 10,
@@ -100,7 +100,7 @@
    "stars": 59875,
    "forks": 4646,
    "gained": 55,
-   "group": "Agent khác"
+   "group": "coding"
   },
   {
    "rank": 11,
@@ -110,7 +110,7 @@
    "stars": 4703,
    "forks": 731,
    "gained": 1088,
-   "group": "Coding agent"
+   "group": "security"
   },
   {
    "rank": 12,
@@ -120,7 +120,7 @@
    "stars": 12964,
    "forks": 1384,
    "gained": 918,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 13,
@@ -130,7 +130,7 @@
    "stars": 23652,
    "forks": 2773,
    "gained": 336,
-   "group": "Điều phối nhiều agent"
+   "group": "orchestration"
   },
   {
    "rank": 14,
@@ -140,7 +140,7 @@
    "stars": 175291,
    "forks": 78668,
    "gained": 16,
-   "group": "Ngoài chủ đề agent"
+   "group": "other"
   },
   {
    "rank": 15,
@@ -150,7 +150,7 @@
    "stars": 166913,
    "forks": 17481,
    "gained": 415,
-   "group": "Skill & cấu hình"
+   "group": "design"
   },
   {
    "rank": 16,
@@ -160,7 +160,7 @@
    "stars": 13036,
    "forks": 995,
    "gained": 803,
-   "group": "Ngoài chủ đề agent"
+   "group": "ai-other"
   },
   {
    "rank": 17,
@@ -170,7 +170,7 @@
    "stars": 128378,
    "forks": 16697,
    "gained": 310,
-   "group": "Coding agent"
+   "group": "coding"
   },
   {
    "rank": 18,
@@ -180,7 +180,7 @@
    "stars": 7305,
    "forks": 351,
    "gained": 110,
-   "group": "Skill & cấu hình"
+   "group": "skills"
   },
   {
    "rank": 19,
@@ -190,7 +190,7 @@
    "stars": 84692,
    "forks": 9469,
    "gained": 32,
-   "group": "Ngoài chủ đề agent"
+   "group": "other"
   },
   {
    "rank": 20,
@@ -200,7 +200,7 @@
    "stars": 10058,
    "forks": 622,
    "gained": 1932,
-   "group": "Coding agent"
+   "group": "design"
   },
   {
    "rank": 21,
@@ -210,7 +210,7 @@
    "stars": 100449,
    "forks": 14734,
    "gained": 412,
-   "group": "Ngoài chủ đề agent"
+   "group": "design"
   }
  ]
 }
