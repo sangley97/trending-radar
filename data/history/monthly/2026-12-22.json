@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-22",
+ "updated_at": "2026-12-22T22:52:03+07:00",
+ "repos": [
+  {
+   "rank": 1,
+   "name": "BaaRai/ARTEX",
+   "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+   "language": "Go",
+   "stars": 49492,
+   "forks": 17834,
+   "gained": 34294,
+   "group": "Ngoài chủ đề agent"
+  },
+  {
+   "rank": 2,
+   "name": "openai/plugins",
+   "description": "OpenAI Plugins",
+   "language": "JavaScript",
+   "stars": 12749,
+   "forks": 1491,
+   "gained": 4655,
+   "group": "Ngoài chủ đề agent"
+  },
+  {
+   "rank": 3,
+   "name": "elementalsouls/Claude-BugHunter",
+   "description": "A Claude Code skill bundle for bug hunting and external red-team work - 88 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+   "language": "Python",
+   "stars": 40327,
+   "forks": 3507,
+   "gained": 25257,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 4,
+   "name": "p-e-w/heretic",
+   "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+   "language": "Python",
+   "stars": 49585,
+   "forks": 11183,
+   "gained": 7051,
+   "group": "Ngoài chủ đề agent"
+  },
+  {
+   "rank": 5,
+   "name": "stablyai/orca",
+   "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+   "language": "TypeScript",
+   "stars": 204353,
+   "forks": 13256,
+   "gained": 70792,
+   "group": "Điều phối nhiều agent"
+  },
+  {
+   "rank": 6,
+   "name": "mvanhorn/last30days-skill",
+   "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+   "language": "Python",
+   "stars": 86689,
+   "forks": 7723,
+   "gained": 15040,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 7,
+   "name": "VoltAgent/awesome-design-md",
+   "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+   "language": "",
+   "stars": 144183,
+   "forks": 15491,
+   "gained": 15657,
+   "group": "Coding agent"
+  },
+  {
+   "rank": 8,
+   "name": "pingdotgg/t3code",
+   "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+   "language": "TypeScript",
+   "stars": 108479,
+   "forks": 18027,
+   "gained": 39454,
+   "group": "Coding agent"
+  },
+  {
+   "rank": 9,
+   "name": "mksglu/context-mode",
+   "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+   "language": "JavaScript",
+   "stars": 43866,
+   "forks": 2888,
+   "gained": 9475,
+   "group": "Coding agent"
+  },
+  {
+   "rank": 10,
+   "name": "cursor/plugins",
+   "description": "Cursor plugin specification and official plugins",
+   "language": "TypeScript",
+   "stars": 27109,
+   "forks": 2954,
+   "gained": 9011,
+   "group": "Ngoài chủ đề agent"
+  },
+  {
+   "rank": 11,
+   "name": "MengTo/Skills",
+   "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+   "language": "HTML",
+   "stars": 12964,
+   "forks": 1384,
+   "gained": 4143,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 12,
+   "name": "HKUDS/CLI-Anything",
+   "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+   "language": "Python",
+   "stars": 75311,
+   "forks": 6803,
+   "gained": 13616,
+   "group": "Agent khác"
+  },
+  {
+   "rank": 13,
+   "name": "google-labs-code/stitch-skills",
+   "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+   "language": "TypeScript",
+   "stars": 18712,
+   "forks": 1658,
+   "gained": 7539,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 14,
+   "name": "lemomo-ai/lemo-opuscar",
+   "description": "A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Claude Opus 5.5, with no video model. By Lemomo. · 一套用代码做片的风格工具箱：99 种现成风格，也能做出你自己的",
+   "language": "JavaScript",
+   "stars": 31968,
+   "forks": 4271,
+   "gained": 12331,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 15,
+   "name": "anthropics/skills",
+   "description": "Public repository for Agent Skills",
+   "language": "Python",
+   "stars": 210808,
+   "forks": 24610,
+   "gained": 12731,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 16,
+   "name": "obra/superpowers",
+   "description": "An agentic skills framework & software development methodology that works.",
+   "language": "Shell",
+   "stars": 342203,
+   "forks": 30326,
+   "gained": 21084,
+   "group": "Skill & cấu hình"
+  },
+  {
+   "rank": 17,
+   "name": "heygen-com/hyperframes",
+   "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
+   "language": "TypeScript",
+   "stars": 111974,
+   "forks": 10515,
+   "gained": 24240,
+   "group": "Coding agent"
+  }
+ ]
+}
