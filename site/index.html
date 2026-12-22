@@ -1,83 +1,346 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trending Radar</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Trending Radar · Repo đang lên trên GitHub</title>
+<meta name="description" content="Repo trending trên GitHub theo ngày, tuần, tháng, phân nhóm AI và agent. Cập nhật tự động mỗi ngày.">
+<!-- Phong cách dựa theo DESIGN.md của Linear trong VoltAgent/awesome-design-md (MIT): chỉ dùng màu, chữ, khoảng cách. -->
 <style>
-:root{--bg:#fff;--fg:#1f2328;--mut:#656d76;--line:#d0d7de;--card:#f6f8fa;--acc:#0969da}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8d96a0;--line:#30363d;--card:#161b22;--acc:#4493f8}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
-main{max-width:920px;margin:auto;padding:20px}h1{margin:0;font-size:22px}
-.mut{color:var(--mut);font-size:13px}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
-button,select,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
-button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}input[type=search]{flex:1;min-width:180px}
-article{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px}
-a{color:var(--acc);font-weight:600;text-decoration:none;overflow-wrap:anywhere}p{margin:4px 0}
-.tag{border:1px solid var(--line);border-radius:99px;padding:0 8px;font-size:12px;margin-left:6px}
+:root{
+  --canvas:#010102;--s1:#0f1011;--s2:#141516;--s3:#18191a;
+  --line:#23252a;--line2:#34343a;--line3:#3e3e44;
+  --ink:#f7f8f8;--ink2:#d0d6e0;--ink3:#8a8f98;--ink4:#62666d;
+  --accent:#5e6ad2;--accent-hover:#828fff;--success:#27a644;--warn:#d9a03f;
+  --r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-pill:9999px;
+  --font:Inter,"SF Pro Display",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--canvas)}
+body{margin:0;color:var(--ink);font:400 14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* Thanh trên */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--canvas) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:56px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.2px;white-space:nowrap}
+.mark{width:22px;height:22px;border-radius:var(--r-sm);background:var(--accent);display:grid;place-items:center}
+.mark svg{width:14px;height:14px}
+.tabs{display:flex;gap:2px;padding:3px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-pill);margin-left:auto}
+.tab{border:0;background:transparent;color:var(--ink3);padding:6px 14px;border-radius:var(--r-pill);cursor:pointer;font-weight:500;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed=true]{background:var(--s3);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.select{appearance:none;background:var(--s1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a8f98' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:var(--r-md);padding:7px 30px 7px 12px;cursor:pointer;min-height:36px}
+.select:hover{border-color:var(--line2)}
+
+/* Phần đầu */
+.hero{padding:56px 0 32px}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.4px;color:var(--ink3);display:flex;align-items:center;gap:8px}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px color-mix(in srgb,var(--success) 25%,transparent)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-1.4px;font-weight:600;margin:12px 0 10px}
+h1 span{color:var(--ink3)}
+.sub{color:var(--ink3);font-size:16px;margin:0;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-top:32px}
+.stat{background:var(--s1);padding:16px 20px;min-width:0}
+.stat b{display:block;font-size:24px;font-weight:600;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--ink3);font-size:12px}
+.stat .top{font-size:14px;font-weight:500;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Bộ lọc */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
+.search{position:relative;flex:1;min-width:220px}
+.search input{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px 8px 34px;min-height:36px}
+.search input::placeholder{color:var(--ink4)}
+.search input:hover{border-color:var(--line2)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--ink4)}
+.search kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:12px var(--mono);color:var(--ink4);border:1px solid var(--line2);border-radius:var(--r-xs);padding:0 6px}
+.switch{display:flex;align-items:center;gap:8px;color:var(--ink2);cursor:pointer;user-select:none;white-space:nowrap;padding:0 4px}
+.switch input{appearance:none;width:30px;height:18px;border-radius:var(--r-pill);background:var(--s3);border:1px solid var(--line2);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--ink3);transition:transform .15s,background .15s}
+.switch input:checked{background:var(--accent);border-color:var(--accent)}
+.switch input:checked::after{transform:translateX(12px);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--ink2);padding:5px 10px;border-radius:var(--r-pill);cursor:pointer;white-space:nowrap;font-size:13px}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--s2);border-color:var(--line3);color:var(--ink)}
+.chip .n{color:var(--ink4);font-variant-numeric:tabular-nums}
+.gdot{width:8px;height:8px;border-radius:50%;flex:none}
+.about{color:var(--ink3);font-size:13px;min-height:20px;margin:10px 0 20px}
+
+/* Thẻ repo */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);transition:background .15s,border-color .15s}
+.card:hover{background:var(--s2);border-color:var(--line2)}
+.card-head{display:flex;gap:12px;align-items:flex-start}
+.avatar{width:32px;height:32px;border-radius:var(--r-md);background:var(--s3);flex:none;object-fit:cover}
+.title{min-width:0;flex:1}
+.title a{display:block;font-weight:500;font-size:15px;letter-spacing:-.2px;overflow-wrap:anywhere}
+.title a::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
+.title .owner{color:var(--ink3);font-weight:400}
+.rank{font:12px var(--mono);color:var(--ink4);flex:none;padding-top:2px}
+.desc{color:var(--ink2);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.desc.empty{color:var(--ink4);font-style:italic}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);background:var(--s2);border-radius:var(--r-pill);padding:2px 8px;line-height:18px}
+.badge.new{color:var(--accent-hover);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.badge.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.topic{font-size:12px;color:var(--ink3);border:1px solid var(--line);border-radius:var(--r-sm);padding:1px 7px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink3);border-top:1px solid var(--line);padding-top:12px;font-variant-numeric:tabular-nums}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:13px;height:13px}
+.gain{color:var(--success);font-weight:500}
+.ldot{width:9px;height:9px;border-radius:50%}
+.empty-state{grid-column:1/-1;text-align:center;color:var(--ink3);padding:64px 16px;border:1px dashed var(--line2);border-radius:var(--r-lg)}
+.empty-state button{margin-top:12px;background:var(--s2);border:1px solid var(--line2);border-radius:var(--r-md);padding:8px 14px;cursor:pointer}
+
+footer{border-top:1px solid var(--line);margin-top:64px;padding:32px 0 48px;color:var(--ink3);font-size:12px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--ink2)}
+footer a:hover{color:var(--accent-hover)}
+
+@media (max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:768px){
+  .wrap{padding:0 16px}
+  .nav .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .tabs{margin-left:0;order:3;width:100%;justify-content:space-between}.tab{flex:1;padding:8px 6px}
+  .nav .select{margin-left:auto}
+  .hero{padding:32px 0 24px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+  .search kbd{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .chips::-webkit-scrollbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body><main>
-<h1>Trending Radar</h1><div class="mut" id="status">Đang tải…</div>
-<div class="bar" id="periods">
-<button data-p="daily">Hôm nay</button><button data-p="weekly">Tuần</button><button data-p="monthly">Tháng</button>
-<select id="date" aria-label="Ngày lấy dữ liệu"></select></div>
-<div class="bar">
-<input type="search" id="q" placeholder="Tìm theo tên hoặc mô tả">
-<select id="group" aria-label="Nhóm"></select><select id="lang" aria-label="Ngôn ngữ"></select>
-<label><input type="checkbox" id="agentOnly" checked> Chỉ repo agent</label></div>
-<div id="list"></div>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Trending Radar, về trang đầu">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M2 11l4-4 3 3 5-6"/><path d="M10 4h4v4"/></svg></span>
+      Trending Radar
+    </a>
+    <nav class="tabs" id="periods" aria-label="Khoảng thời gian">
+      <button class="tab" data-p="daily">Hôm nay</button>
+      <button class="tab" data-p="weekly">Tuần này</button>
+      <button class="tab" data-p="monthly">Tháng này</button>
+    </nav>
+    <select class="select" id="date" aria-label="Xem dữ liệu ngày"></select>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot-live" aria-hidden="true"></span><span id="status">Đang tải dữ liệu…</span></div>
+    <h1>Repo đang lên trên GitHub <span id="periodLabel">hôm nay</span></h1>
+    <p class="sub">Lấy từ trang GitHub Trending, bổ sung số liệu từ GitHub API và tự phân nhóm theo chủ đề AI &amp; agent. Cập nhật mỗi sáng.</p>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="sTotal">–</b><small>repo trong bảng</small></div>
+      <div class="stat"><b id="sAi">–</b><small>liên quan AI &amp; agent</small></div>
+      <div class="stat"><b id="sNew">–</b><small>mới vào so với lần trước</small></div>
+      <div class="stat"><b class="top" id="sTop">–</b><small id="sTopGain">tăng sao mạnh nhất</small></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+      <input type="search" id="q" placeholder="Tìm theo tên, mô tả hoặc topic" aria-label="Tìm repo">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <select class="select" id="sort" aria-label="Sắp xếp">
+      <option value="rank">Thứ hạng trending</option>
+      <option value="gained">Sao tăng trong kỳ</option>
+      <option value="stars">Tổng số sao</option>
+      <option value="pushed">Mới cập nhật code</option>
+    </select>
+    <select class="select" id="lang" aria-label="Ngôn ngữ"></select>
+    <label class="switch"><input type="checkbox" id="aiOnly" checked> Chỉ AI &amp; agent</label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Lọc theo nhóm"></div>
+  <p class="about" id="about"></p>
+  <div class="grid" id="list" aria-live="polite"></div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>Nguồn: <a href="https://github.com/trending" target="_blank" rel="noopener">GitHub Trending</a> và GitHub API. Số sao tăng tính theo kỳ đang xem.</span>
+    <span><a href="https://github.com/sangley97/trending-radar" target="_blank" rel="noopener">Mã nguồn</a> · Phong cách theo DESIGN.md của Linear (awesome-design-md)</span>
+  </div>
+</footer>
+
 <script>
-const $ = id => document.getElementById(id), OTHER = "Ngoài chủ đề agent";
-let index = {}, period = "daily", repos = [], previous = null, request = 0;
-const get = async url => { const r = await fetch(url, {cache: "no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); };
-const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
-function options(select, label, values) {
-  const old = select.value;
-  select.replaceChildren(new Option(label, ""), ...values.map(v => new Option(v, v)));
-  if (values.includes(old)) select.value = old;
+const $ = id => document.getElementById(id);
+const AI_OFF = new Set(["other"]);
+const GROUP_COLORS = {security:"#eb5757",design:"#f2994a",orchestration:"#bb87fc",memory:"#4cb782",skills:"#5e6ad2",
+  tools:"#26b5ce",coding:"#828fff",framework:"#f2c94c",models:"#e979b8","ai-other":"#8a8f98",other:"#3e3e44"};
+const LANG_COLORS = {Python:"#3572A5",TypeScript:"#3178c6",JavaScript:"#f1e05a",Go:"#00ADD8",Rust:"#dea584",Java:"#b07219",
+  "C++":"#f34b7d",C:"#555555","C#":"#178600",Shell:"#89e051",HTML:"#e34c26",Swift:"#F05138",Kotlin:"#A97BFF",Ruby:"#701516",
+  PHP:"#4F5D95",Dart:"#00B4AB",Zig:"#ec915c","Jupyter Notebook":"#DA5B0B",Vue:"#41b883",Lua:"#000080"};
+const PERIOD_LABEL = {daily:"hôm nay",weekly:"tuần này",monthly:"tháng này"};
+const ICON = {
+  star:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg>',
+  fork:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.6"/><circle cx="12" cy="3" r="1.6"/><circle cx="8" cy="13" r="1.6"/><path d="M4 4.6v1.4c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2V4.6M8 8v3.4"/></svg>',
+  up:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>',
+  law:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v12M4 14h8M3 5h10M3 5l-2 5h4zM13 5l-2 5h4z"/></svg>'
+};
+const state = {period:"daily", date:"", group:"all", q:"", sort:"rank", lang:"", aiOnly:true};
+let index = {}, groups = [], groupById = {}, repos = [], previous = null, request = 0;
+
+const get = async url => { const r = await fetch(url, {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"") + "k" : String(n ?? 0);
+const groupOf = r => groupById[r.group] ? r.group : (AI_OFF.has(r.group) ? r.group : "ai-other");
+const isAi = r => !AI_OFF.has(groupOf(r));
+const ago = iso => { if (!iso) return ""; const d = (Date.now() - new Date(iso)) / 864e5;
+  return d < 1 ? "hôm nay" : d < 30 ? `${Math.floor(d)} ngày trước` : d < 365 ? `${Math.floor(d/30)} tháng trước` : `${Math.floor(d/365)} năm trước`; };
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (["daily","weekly","monthly"].includes(h.get("p"))) state.period = h.get("p");
+  if (h.get("g")) state.group = h.get("g");
+  if (h.get("all") === "1") state.aiOnly = false;
 }
-function render() {
-  const q = $("q").value.toLowerCase();
-  const rows = repos.filter(r => (!$("agentOnly").checked || r.group !== OTHER)
-    && (!$("group").value || r.group === $("group").value)
-    && (!$("lang").value || r.language === $("lang").value)
-    && `${r.name} ${r.description}`.toLowerCase().includes(q));
-  $("list").replaceChildren(...rows.map(r => {
-    const card = el("article"), head = el("div"), link = el("a", r.name);
-    link.href = "https://github.com/" + r.name; link.target = "_blank"; link.rel = "noopener";
-    head.append(el("span", `#${r.rank} `, "mut"), link, el("span", r.group, "tag"));
-    if (previous && !previous.has(r.name)) head.append(el("span", "Mới", "tag"));
-    card.append(head, el("p", r.description),
-      el("div", [r.language, `★ ${r.stars.toLocaleString("vi")}`, `+${r.gained.toLocaleString("vi")} trong kỳ`].filter(Boolean).join(" · "), "mut"));
-    return card;
+function writeHash() {
+  const h = new URLSearchParams({p: state.period});
+  if (state.group !== "all") h.set("g", state.group);
+  if (!state.aiOnly) h.set("all", "1");
+  history.replaceState(null, "", "#" + h);
+}
+
+function visible() {
+  const q = state.q.trim().toLowerCase();
+  const rows = repos.filter(r => (!state.aiOnly || isAi(r))
+    && (state.group === "all" || groupOf(r) === state.group)
+    && (!state.lang || r.language === state.lang)
+    && (!q || `${r.name} ${r.description} ${(r.topics||[]).join(" ")}`.toLowerCase().includes(q)));
+  const key = {rank: r => r.rank, gained: r => -r.gained, stars: r => -r.stars, pushed: r => -(Date.parse(r.pushed_at) || 0)}[state.sort];
+  return rows.sort((a, b) => key(a) - key(b) || a.rank - b.rank);
+}
+
+function renderChips() {
+  const pool = repos.filter(r => !state.aiOnly || isAi(r));
+  const counts = {}; pool.forEach(r => counts[groupOf(r)] = (counts[groupOf(r)] || 0) + 1);
+  const list = [{id:"all", name:"Tất cả", about:"Mọi repo trong bảng trending của kỳ này."}, ...groups.filter(g => counts[g.id])];
+  if (!list.some(g => g.id === state.group)) state.group = "all";
+  $("chips").replaceChildren(...list.map(g => {
+    const b = el("button", "chip"); b.dataset.g = g.id; b.setAttribute("aria-pressed", g.id === state.group);
+    if (g.id !== "all") { const d = el("span", "gdot"); d.style.background = GROUP_COLORS[g.id] || "#8a8f98"; b.append(d); }
+    b.append(g.name, el("span", "n", g.id === "all" ? pool.length : counts[g.id]));
+    return b;
   }));
-  if (!rows.length && repos.length) $("list").append(el("p", "Không có repo khớp bộ lọc. Thử bỏ chọn “Chỉ repo agent”.", "mut"));
+  const cur = list.find(g => g.id === state.group);
+  $("about").textContent = cur ? cur.about : "";
 }
+
+function card(r) {
+  const [owner, name] = r.name.split("/");
+  const c = el("article", "card");
+  const head = el("div", "card-head");
+  const img = el("img", "avatar"); img.alt = ""; img.loading = "lazy"; img.width = img.height = 32;
+  img.src = r.avatar || `https://github.com/${encodeURIComponent(owner)}.png?size=64`;
+  img.onerror = () => { img.removeAttribute("src"); img.onerror = null; };
+  const title = el("div", "title"), link = el("a");
+  link.href = "https://github.com/" + r.name; link.target = "_blank"; link.rel = "noopener";
+  link.append(el("span", "owner", owner + " / "), name);
+  title.append(link);
+  head.append(img, title, el("span", "rank", "#" + r.rank));
+
+  const badges = el("div", "badges");
+  const g = groupById[groupOf(r)];
+  if (g) { const b = el("span", "badge"), d = el("span", "gdot"); d.style.background = GROUP_COLORS[g.id] || "#8a8f98"; b.append(d, g.name); badges.append(b); }
+  if (previous && !previous.has(r.name)) badges.append(el("span", "badge new", "Mới vào bảng"));
+  if (r.archived) badges.append(el("span", "badge warn", "Đã ngừng phát triển"));
+  (r.topics || []).slice(0, 4).forEach(t => badges.append(el("span", "topic", t)));
+
+  const meta = el("div", "meta");
+  const item = (html, text, cls) => { const s = el("span", cls); s.innerHTML = html; s.append(text); return s; };
+  if (r.language) { const s = el("span"), d = el("span", "ldot"); d.style.background = LANG_COLORS[r.language] || "#8a8f98"; s.append(d, r.language); meta.append(s); }
+  meta.append(item(ICON.star, fmt(r.stars)));
+  meta.append(item(ICON.up, `+${fmt(r.gained)} ${PERIOD_LABEL[state.period]}`, "gain"));
+  meta.append(item(ICON.fork, fmt(r.forks)));
+  if (r.license && r.license !== "NOASSERTION") meta.append(item(ICON.law, r.license));
+  if (r.pushed_at) meta.append(el("span", null, "Cập nhật " + ago(r.pushed_at)));
+
+  c.append(head, el("p", "desc" + (r.description ? "" : " empty"), r.description || "Chưa có mô tả."), badges, meta);
+  return c;
+}
+
+function render() {
+  renderStats();
+  renderChips();
+  const rows = visible();
+  $("list").replaceChildren(...rows.map(card));
+  if (!rows.length && repos.length) {
+    const e = el("div", "empty-state", "Không có repo nào khớp bộ lọc.");
+    const b = el("button", null, "Bỏ bộ lọc");
+    b.onclick = () => { Object.assign(state, {group:"all", q:"", lang:"", aiOnly:false}); $("q").value = ""; $("lang").value = ""; $("aiOnly").checked = false; writeHash(); render(); };
+    e.append(el("br"), b); $("list").append(e);
+  }
+}
+
+function renderStats() {
+  // "Mới vào" và "tăng mạnh nhất" theo công tắc "Chỉ AI & agent", để khớp với danh sách đang xem.
+  const ai = repos.filter(isAi), pool = state.aiOnly ? ai : repos;
+  const fresh = previous ? pool.filter(r => !previous.has(r.name)).length : null;
+  const top = [...pool].sort((a, b) => b.gained - a.gained)[0];
+  $("sTotal").textContent = repos.length;
+  $("sAi").textContent = ai.length;
+  $("sNew").textContent = fresh == null ? "–" : fresh;
+  $("sTop").textContent = top ? top.name.split("/")[1] : "–";
+  $("sTopGain").textContent = top ? `tăng mạnh nhất: +${fmt(top.gained)} sao` : "tăng sao mạnh nhất";
+}
+
 async function load() {
-  const mine = ++request, dates = index[period] || [], date = $("date").value || dates[0];
+  const mine = ++request, dates = index[state.period] || [];
+  const date = dates.includes(state.date) ? state.date : dates[0];
   repos = []; previous = null;
-  if (!date) { $("status").textContent = "Chưa có dữ liệu. Hãy chạy workflow “crawl” trên GitHub Actions."; return render(); }
+  $("periodLabel").textContent = PERIOD_LABEL[state.period];
+  if (!date) { $("status").textContent = "Chưa có dữ liệu. Hãy chạy workflow crawl trên GitHub Actions."; return render(); }
   try {
     const older = dates[dates.indexOf(date) + 1];
-    const [now, before] = await Promise.all([get(`data/history/${period}/${date}.json`), older ? get(`data/history/${period}/${older}.json`) : null]);
+    const [now, before] = await Promise.all([get(`data/history/${state.period}/${date}.json`),
+      older ? get(`data/history/${state.period}/${older}.json`).catch(() => null) : null]);
     if (mine !== request) return;
     repos = now.repos; previous = before && new Set(before.repos.map(r => r.name));
-    $("status").textContent = `Cập nhật ${new Date(now.updated_at).toLocaleString("vi")} · ${repos.length} repo`;
-    options($("group"), "Mọi nhóm", [...new Set(repos.map(r => r.group))].sort());
-    options($("lang"), "Mọi ngôn ngữ", [...new Set(repos.map(r => r.language).filter(Boolean))].sort());
-  } catch { if (mine !== request) return; $("status").textContent = "Không tải được dữ liệu."; }
+    const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
+    const old = state.lang;
+    $("lang").replaceChildren(new Option("Mọi ngôn ngữ", ""), ...langs.map(l => new Option(l, l)));
+    state.lang = langs.includes(old) ? old : ""; $("lang").value = state.lang;
+    $("status").textContent = `Cập nhật ${new Date(now.updated_at).toLocaleString("vi-VN", {dateStyle:"medium", timeStyle:"short"})}`;
+  } catch { if (mine !== request) return; $("status").textContent = "Không tải được dữ liệu, thử tải lại trang."; }
   render();
 }
-function choose(p) {
-  period = p;
+
+function choosePeriod(p) {
+  state.period = p; state.date = "";
   document.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
-  $("date").replaceChildren(...(index[p] || []).map(d => new Option(d, d)));
-  load();
+  $("date").replaceChildren(...(index[p] || []).map((d, i) => new Option(i ? d : `${d} · mới nhất`, d)));
+  writeHash(); load();
 }
-$("periods").addEventListener("click", e => e.target.dataset.p && choose(e.target.dataset.p));
-$("date").addEventListener("change", load);
-["q", "group", "lang", "agentOnly"].forEach(id => $(id).addEventListener("input", render));
-get("data/index.json").catch(() => ({})).then(i => { index = i; choose("daily"); });
+
+$("periods").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) choosePeriod(b.dataset.p); });
+$("date").addEventListener("change", e => { state.date = e.target.value; load(); });
+$("chips").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b) return; state.group = b.dataset.g; writeHash(); render(); });
+$("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+$("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+$("lang").addEventListener("change", e => { state.lang = e.target.value; render(); });
+$("aiOnly").addEventListener("change", e => { state.aiOnly = e.target.checked; writeHash(); render(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
+});
+
+readHash(); $("aiOnly").checked = state.aiOnly;
+Promise.all([get("data/index.json").catch(() => ({})), get("data/groups.json").catch(() => [])]).then(([i, g]) => {
+  index = i; groups = g; groupById = Object.fromEntries(g.map(x => [x.id, x]));
+  choosePeriod(state.period);
+});
 </script>
-</body></html>
+</body>
+</html>
