@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated_at": "2026-12-23T00:47:23+07:00",
+ "updated_at": "2026-12-23T00:49:55+07:00",
  "repos": [
   {
    "rank": 1,
@@ -8,7 +8,7 @@
    "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
    "language": "Go",
    "stars": 49579,
-   "forks": 17865,
+   "forks": 17866,
    "gained": 34294,
    "group": "Ngoài chủ đề agent"
   },
@@ -27,7 +27,7 @@
    "name": "elementalsouls/Claude-BugHunter",
    "description": "A Claude Code skill bundle for bug hunting and external red-team work - 88 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
    "language": "Python",
-   "stars": 40346,
+   "stars": 40347,
    "forks": 3509,
    "gained": 25257,
    "group": "Skill & cấu hình"
@@ -37,7 +37,7 @@
    "name": "p-e-w/heretic",
    "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
    "language": "Python",
-   "stars": 49596,
+   "stars": 49597,
    "forks": 11187,
    "gained": 7051,
    "group": "Ngoài chủ đề agent"
@@ -47,7 +47,7 @@
    "name": "stablyai/orca",
    "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
    "language": "TypeScript",
-   "stars": 204518,
+   "stars": 204520,
    "forks": 13270,
    "gained": 70792,
    "group": "Điều phối nhiều agent"
@@ -57,7 +57,7 @@
    "name": "mvanhorn/last30days-skill",
    "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
    "language": "Python",
-   "stars": 86714,
+   "stars": 86715,
    "forks": 7725,
    "gained": 15040,
    "group": "Skill & cấu hình"
@@ -67,7 +67,7 @@
    "name": "VoltAgent/awesome-design-md",
    "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
    "language": "",
-   "stars": 144238,
+   "stars": 144240,
    "forks": 15491,
    "gained": 15657,
    "group": "Coding agent"
@@ -77,8 +77,8 @@
    "name": "pingdotgg/t3code",
    "description": "The best way to control Claude Code, Codex and more from any computer or phone",
    "language": "TypeScript",
-   "stars": 108556,
-   "forks": 18046,
+   "stars": 108558,
+   "forks": 18048,
    "gained": 39454,
    "group": "Coding agent"
   },
@@ -87,7 +87,7 @@
    "name": "mksglu/context-mode",
    "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
    "language": "JavaScript",
-   "stars": 43888,
+   "stars": 43889,
    "forks": 2887,
    "gained": 9475,
    "group": "Coding agent"
@@ -107,7 +107,7 @@
    "name": "MengTo/Skills",
    "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
    "language": "HTML",
-   "stars": 13005,
+   "stars": 13007,
    "forks": 1388,
    "gained": 4143,
    "group": "Skill & cấu hình"
@@ -137,7 +137,7 @@
    "name": "lemomo-ai/lemo-opuscar",
    "description": "A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Claude Opus 5.5, with no video model. By Lemomo. · 一套用代码做片的风格工具箱：99 种现成风格，也能做出你自己的",
    "language": "JavaScript",
-   "stars": 32011,
+   "stars": 32012,
    "forks": 4275,
    "gained": 12331,
    "group": "Skill & cấu hình"
@@ -147,7 +147,7 @@
    "name": "anthropics/skills",
    "description": "Public repository for Agent Skills",
    "language": "Python",
-   "stars": 210837,
+   "stars": 210838,
    "forks": 24609,
    "gained": 12731,
    "group": "Skill & cấu hình"
@@ -157,7 +157,7 @@
    "name": "obra/superpowers",
    "description": "An agentic skills framework & software development methodology that works.",
    "language": "Shell",
-   "stars": 342246,
+   "stars": 342247,
    "forks": 30327,
    "gained": 21084,
    "group": "Skill & cấu hình"
@@ -167,7 +167,7 @@
    "name": "heygen-com/hyperframes",
    "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
    "language": "TypeScript",
-   "stars": 112034,
+   "stars": 112037,
    "forks": 10520,
    "gained": 24240,
    "group": "Coding agent"

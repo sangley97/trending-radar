@@ -1,13 +1,13 @@
 {
  "date": "2026-12-23",
- "updated_at": "2026-12-23T00:47:23+07:00",
+ "updated_at": "2026-12-23T00:49:55+07:00",
  "repos": [
   {
    "rank": 1,
    "name": "NVIDIA/NOCA",
    "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
    "language": "Python",
-   "stars": 8030,
+   "stars": 8031,
    "forks": 733,
    "gained": 2494,
    "group": "Công cụ, web & MCP"
@@ -17,7 +17,7 @@
    "name": "google/GNM",
    "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
    "language": "Python",
-   "stars": 8014,
+   "stars": 8017,
    "forks": 717,
    "gained": 2300,
    "group": "Ngoài chủ đề agent"
@@ -27,7 +27,7 @@
    "name": "deepseek-ai/3FS",
    "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
    "language": "C++",
-   "stars": 12029,
+   "stars": 12031,
    "forks": 1288,
    "gained": 568,
    "group": "Ngoài chủ đề agent"
@@ -37,7 +37,7 @@
    "name": "kalil0321/reverse-api-engineer",
    "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
    "language": "Python",
-   "stars": 7380,
+   "stars": 7386,
    "forks": 755,
    "gained": 457,
    "group": "Coding agent"
@@ -67,7 +67,7 @@
    "name": "HKUDS/Vibe-Trading",
    "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
    "language": "Python",
-   "stars": 42274,
+   "stars": 42275,
    "forks": 6743,
    "gained": 829,
    "group": "Agent khác"
@@ -77,7 +77,7 @@
    "name": "NVIDIA/garak",
    "description": "the LLM vulnerability scanner",
    "language": "Python",
-   "stars": 12392,
+   "stars": 12395,
    "forks": 1869,
    "gained": 1024,
    "group": "Agent khác"
@@ -87,7 +87,7 @@
    "name": "google-research/harness2",
    "description": "",
    "language": "Python",
-   "stars": 32148,
+   "stars": 32149,
    "forks": 3187,
    "gained": 516,
    "group": "Coding agent"
@@ -107,7 +107,7 @@
    "name": "openhackai/OpenHack",
    "description": "The #1 Open Source Pentest Harness",
    "language": "TypeScript",
-   "stars": 4753,
+   "stars": 4754,
    "forks": 742,
    "gained": 1088,
    "group": "Coding agent"
@@ -117,7 +117,7 @@
    "name": "MengTo/Skills",
    "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
    "language": "HTML",
-   "stars": 13005,
+   "stars": 13007,
    "forks": 1388,
    "gained": 918,
    "group": "Skill & cấu hình"
@@ -147,7 +147,7 @@
    "name": "nextlevelbuilder/ui-ux-pro-max-skill",
    "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
    "language": "Python",
-   "stars": 167027,
+   "stars": 167029,
    "forks": 17487,
    "gained": 415,
    "group": "Skill & cấu hình"
@@ -167,7 +167,7 @@
    "name": "earendil-works/pi",
    "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
    "language": "TypeScript",
-   "stars": 128426,
+   "stars": 128427,
    "forks": 16700,
    "gained": 310,
    "group": "Coding agent"
@@ -207,7 +207,7 @@
    "name": "hacksider/Deep-Live-Cam",
    "description": "real time face swap and one-click video deepfake with only a single image",
    "language": "Python",
-   "stars": 100488,
+   "stars": 100490,
    "forks": 14734,
    "gained": 412,
    "group": "Ngoài chủ đề agent"
