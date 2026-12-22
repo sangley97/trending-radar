@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Trending Radar · Repo đang lên trên GitHub</title>
-<meta name="description" content="Repo trending trên GitHub theo ngày, tuần, tháng, phân nhóm AI và agent. Cập nhật tự động mỗi ngày.">
+<meta name="description" content="Repo trending trên GitHub theo ngày, tuần, tháng, có giải thích tiếng Việt và phân nhóm theo chủ đề. Cập nhật tự động mỗi ngày.">
 <!-- Phong cách dựa theo DESIGN.md của Linear trong VoltAgent/awesome-design-md (MIT): chỉ dùng màu, chữ, khoảng cách. -->
 <style>
 :root{
@@ -23,7 +23,8 @@ body{margin:0;color:var(--ink);font:400 14px/1.5 var(--font);-webkit-font-smooth
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px}
-.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1600px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* Thanh trên */
 .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--canvas) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -39,20 +40,50 @@ button,input,select{font:inherit;color:inherit}
 .select:hover{border-color:var(--line2)}
 
 /* Phần đầu */
-.hero{padding:56px 0 32px}
+.hero{padding-top:48px;padding-bottom:28px}
 .eyebrow{font-size:13px;font-weight:500;letter-spacing:.4px;color:var(--ink3);display:flex;align-items:center;gap:8px}
 .dot-live{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px color-mix(in srgb,var(--success) 25%,transparent)}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-1.4px;font-weight:600;margin:12px 0 10px}
 h1 span{color:var(--ink3)}
-.sub{color:var(--ink3);font-size:16px;margin:0;max-width:640px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-top:32px}
+.sub{color:var(--ink3);font-size:16px;margin:0;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-top:28px}
 .stat{background:var(--s1);padding:16px 20px;min-width:0}
 .stat b{display:block;font-size:24px;font-weight:600;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
 .stat small{color:var(--ink3);font-size:12px}
 .stat .top{font-size:14px;font-weight:500;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* Bố cục 3 cột */
+.layout{display:grid;grid-template-columns:232px minmax(0,1fr) 300px;gap:28px;align-items:start}
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding-bottom:8px}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px}
+.panel h2{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+.panel .hint{color:var(--ink4);font-size:12px;margin:8px 0 0}
+.gnav-title{font-size:11px;color:var(--ink4);letter-spacing:.4px;text-transform:uppercase;margin:12px 6px 4px}
+.gnav-title:first-child{margin-top:0}
+.gitem{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:var(--ink2);padding:6px 8px;border-radius:var(--r-sm);cursor:pointer;text-align:left;font-size:13px}
+.gitem:hover{background:var(--s2);color:var(--ink)}
+.gitem[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+.gitem .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gitem .n{color:var(--ink4);font-variant-numeric:tabular-nums;font-size:12px}
+.gitem.zero{opacity:.45}
+dl.terms{margin:0;display:grid;gap:8px}
+dl.terms dt{font-size:13px;font-weight:500;color:var(--ink)}
+dl.terms dd{margin:0;font-size:12px;color:var(--ink3)}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:6px;border-radius:var(--r-sm);cursor:pointer;text-align:left;color:var(--ink2)}
+.row:hover{background:var(--s2);color:var(--ink)}
+.row img{width:22px;height:22px;border-radius:var(--r-sm);background:var(--s3);flex:none}
+.row .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.row .val{font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink3);white-space:nowrap}
+.row .val.gain{color:var(--success)}
+.bar{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:12px;color:var(--ink2);margin-bottom:8px}
+.bar .track{grid-column:1/-1;height:4px;border-radius:var(--r-pill);background:var(--s3);overflow:hidden}
+.bar .fill{height:100%;border-radius:var(--r-pill)}
+.bar span:nth-child(2){color:var(--ink4);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink4);font-size:12px;margin:0}
+
 /* Bộ lọc */
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .search{position:relative;flex:1;min-width:220px}
 .search input{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px 8px 34px;min-height:36px}
 .search input::placeholder{color:var(--ink4)}
@@ -64,59 +95,105 @@ h1 span{color:var(--ink3)}
 .switch input::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--ink3);transition:transform .15s,background .15s}
 .switch input:checked{background:var(--accent);border-color:var(--accent)}
 .switch input:checked::after{transform:translateX(12px);background:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips{display:none;gap:6px}
 .chip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--ink2);padding:5px 10px;border-radius:var(--r-pill);cursor:pointer;white-space:nowrap;font-size:13px}
 .chip:hover{border-color:var(--line2);color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--s2);border-color:var(--line3);color:var(--ink)}
 .chip .n{color:var(--ink4);font-variant-numeric:tabular-nums}
 .gdot{width:8px;height:8px;border-radius:50%;flex:none}
-.about{color:var(--ink3);font-size:13px;min-height:20px;margin:10px 0 20px}
+.about{color:var(--ink3);font-size:13px;min-height:20px;margin:0 0 16px}
+.about b{color:var(--ink);font-weight:500}
 
 /* Thẻ repo */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);transition:background .15s,border-color .15s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);transition:background .15s,border-color .15s}
 .card:hover{background:var(--s2);border-color:var(--line2)}
 .card-head{display:flex;gap:12px;align-items:flex-start}
 .avatar{width:32px;height:32px;border-radius:var(--r-md);background:var(--s3);flex:none;object-fit:cover}
 .title{min-width:0;flex:1}
-.title a{display:block;font-weight:500;font-size:15px;letter-spacing:-.2px;overflow-wrap:anywhere}
-.title a::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
-.title .owner{color:var(--ink3);font-weight:400}
+.open{all:unset;display:block;font-weight:500;font-size:15px;letter-spacing:-.2px;overflow-wrap:anywhere;cursor:pointer}
+.open::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
+.open:focus-visible::after{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px}
+.owner{color:var(--ink3);font-weight:400}
 .rank{font:12px var(--mono);color:var(--ink4);flex:none;padding-top:2px}
+.gh{position:relative;z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:var(--r-sm);color:var(--ink4);flex:none;margin:-3px -4px 0 0}
+.gh:hover{color:var(--ink);background:var(--s3)}
+.gh svg{width:14px;height:14px}
 .desc{color:var(--ink2);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
 .desc.empty{color:var(--ink4);font-style:italic}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);background:var(--s2);border-radius:var(--r-pill);padding:2px 8px;line-height:18px}
+.card:hover .badge{background:var(--s3)}
 .badge.new{color:var(--accent-hover);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .badge.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.badge.streak{color:var(--success);background:color-mix(in srgb,var(--success) 12%,transparent)}
 .topic{font-size:12px;color:var(--ink3);border:1px solid var(--line);border-radius:var(--r-sm);padding:1px 7px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink3);border-top:1px solid var(--line);padding-top:12px;font-variant-numeric:tabular-nums}
 .meta span{display:inline-flex;align-items:center;gap:5px}
 .meta svg{width:13px;height:13px}
 .gain{color:var(--success);font-weight:500}
-.ldot{width:9px;height:9px;border-radius:50%}
+.ldot{width:9px;height:9px;border-radius:50%;flex:none}
 .empty-state{grid-column:1/-1;text-align:center;color:var(--ink3);padding:64px 16px;border:1px dashed var(--line2);border-radius:var(--r-lg)}
-.empty-state button{margin-top:12px;background:var(--s2);border:1px solid var(--line2);border-radius:var(--r-md);padding:8px 14px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--line2);border-radius:var(--r-md);padding:8px 14px;cursor:pointer;color:var(--ink);font-size:13px;font-weight:500}
+.btn:hover{background:var(--s3);border-color:var(--line3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn svg{width:14px;height:14px}
+.empty-state .btn{margin-top:12px}
+
+/* Khung chi tiết */
+dialog.detail{margin:0 0 0 auto;height:100%;max-height:100%;width:min(560px,100vw);max-width:100vw;border:0;border-left:1px solid var(--line2);background:var(--s1);color:var(--ink);padding:0;box-shadow:-24px 0 48px rgba(0,0,0,.5)}
+dialog.detail::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}
+dialog.detail[open]{animation:slide .2s ease-out}
+@keyframes slide{from{transform:translateX(24px);opacity:0}}
+.d-head{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:center;padding:16px 20px;background:var(--s1);border-bottom:1px solid var(--line)}
+.d-head .avatar{width:40px;height:40px}
+.d-head h2{margin:0;font-size:17px;font-weight:600;letter-spacing:-.3px;overflow-wrap:anywhere;flex:1;min-width:0}
+.d-close{border:0;background:transparent;color:var(--ink3);width:32px;height:32px;border-radius:var(--r-sm);cursor:pointer;display:grid;place-items:center;flex:none}
+.d-close:hover{background:var(--s3);color:var(--ink)}
+.d-body{padding:20px;display:flex;flex-direction:column;gap:20px}
+.d-sec h3{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink3)}
+.d-sec p{margin:0;color:var(--ink2);font-size:15px;line-height:1.6}
+.d-sec p.en{font-size:13px;color:var(--ink3)}
+.d-sec .note{font-size:12px;color:var(--ink4);margin-top:6px}
+.d-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.d-stats div{background:var(--s2);padding:10px 12px;min-width:0}
+.d-stats b{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-stats small{color:var(--ink3);font-size:11px}
+.spark{width:100%;height:72px;display:block;background:var(--s2);border:1px solid var(--line);border-radius:var(--r-md)}
+.spark-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--ink4);margin-top:6px;font-variant-numeric:tabular-nums}
+.d-actions{display:flex;flex-wrap:wrap;gap:8px}
 
 footer{border-top:1px solid var(--line);margin-top:64px;padding:32px 0 48px;color:var(--ink3);font-size:12px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:var(--ink2)}
 footer a:hover{color:var(--accent-hover)}
 
-@media (max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+/* Màn vừa: bỏ cột phải xuống dưới */
+@media (max-width:1279px){
+  .layout{grid-template-columns:220px minmax(0,1fr)}
+  .side.right{grid-column:1/-1;position:static;max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+}
+/* Màn nhỏ: bỏ cột trái, hiện hàng chip nhóm */
+@media (max-width:1023px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side.left{display:none}
+  .chips{display:flex;flex-wrap:wrap;margin-bottom:10px}
+}
 @media (max-width:768px){
   .wrap{padding:0 16px}
   .nav .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
   .tabs{margin-left:0;order:3;width:100%;justify-content:space-between}.tab{flex:1;padding:8px 6px}
   .nav .select{margin-left:auto}
-  .hero{padding:32px 0 24px}
+  .hero{padding-top:28px;padding-bottom:20px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .grid{grid-template-columns:1fr}
   .search kbd{display:none}
-  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px}
   .chips::-webkit-scrollbar{display:none}
+  .d-stats{grid-template-columns:repeat(2,1fr)}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -135,151 +212,228 @@ footer a:hover{color:var(--accent-hover)}
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="eyebrow"><span class="dot-live" aria-hidden="true"></span><span id="status">Đang tải dữ liệu…</span></div>
-    <h1>Repo đang lên trên GitHub <span id="periodLabel">hôm nay</span></h1>
-    <p class="sub">Lấy từ trang GitHub Trending, bổ sung số liệu từ GitHub API và tự phân nhóm theo chủ đề AI &amp; agent. Cập nhật mỗi sáng.</p>
-    <div class="stats" aria-live="polite">
-      <div class="stat"><b id="sTotal">–</b><small>repo trong bảng</small></div>
-      <div class="stat"><b id="sAi">–</b><small>liên quan AI &amp; agent</small></div>
-      <div class="stat"><b id="sNew">–</b><small>mới vào so với lần trước</small></div>
-      <div class="stat"><b class="top" id="sTop">–</b><small id="sTopGain">tăng sao mạnh nhất</small></div>
-    </div>
-  </section>
-
-  <div class="toolbar">
-    <label class="search">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
-      <input type="search" id="q" placeholder="Tìm theo tên, mô tả hoặc topic" aria-label="Tìm repo">
-      <kbd aria-hidden="true">/</kbd>
-    </label>
-    <select class="select" id="sort" aria-label="Sắp xếp">
-      <option value="rank">Thứ hạng trending</option>
-      <option value="gained">Sao tăng trong kỳ</option>
-      <option value="stars">Tổng số sao</option>
-      <option value="pushed">Mới cập nhật code</option>
-    </select>
-    <select class="select" id="lang" aria-label="Ngôn ngữ"></select>
-    <label class="switch"><input type="checkbox" id="aiOnly" checked> Chỉ AI &amp; agent</label>
+<section class="wrap hero">
+  <div class="eyebrow"><span class="dot-live" aria-hidden="true"></span><span id="status">Đang tải dữ liệu…</span></div>
+  <h1>Repo đang lên trên GitHub <span id="periodLabel">hôm nay</span></h1>
+  <p class="sub">Lấy từ trang GitHub Trending, bổ sung số liệu từ GitHub API, tự phân nhóm theo chủ đề và giải thích bằng tiếng Việt. Bấm vào một repo để xem chi tiết. Cập nhật mỗi sáng.</p>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b id="sTotal">–</b><small>repo trong bảng</small></div>
+    <div class="stat"><b id="sAi">–</b><small>liên quan AI &amp; agent</small></div>
+    <div class="stat"><b id="sNew">–</b><small>mới vào so với lần trước</small></div>
+    <div class="stat"><b class="top" id="sTop">–</b><small id="sTopGain">tăng sao mạnh nhất</small></div>
   </div>
-  <div class="chips" id="chips" role="group" aria-label="Lọc theo nhóm"></div>
-  <p class="about" id="about"></p>
-  <div class="grid" id="list" aria-live="polite"></div>
-</main>
+</section>
+
+<div class="wrap layout">
+  <aside class="side left" aria-label="Nhóm và giải thích">
+    <section class="panel">
+      <h2>Nhóm chủ đề</h2>
+      <div id="groupNav" role="group" aria-label="Lọc theo nhóm"></div>
+    </section>
+    <section class="panel">
+      <h2>Thuật ngữ</h2>
+      <dl class="terms">
+        <dt>Trending</dt><dd>Bảng xếp hạng repo được gắn sao nhanh nhất trong ngày, tuần hoặc tháng, do GitHub tính.</dd>
+        <dt>Sao (star)</dt><dd>Lượt người dùng đánh dấu repo. Số "+" là sao tăng thêm trong kỳ đang xem.</dd>
+        <dt>Fork</dt><dd>Số bản sao người khác tạo ra để sửa hoặc đóng góp.</dd>
+        <dt>Agent</dt><dd>AI tự lên kế hoạch và dùng công cụ (đọc file, chạy lệnh, mở web) để làm xong việc.</dd>
+        <dt>Skill</dt><dd>Gói hướng dẫn và script cài thêm cho agent, giúp nó giỏi một việc cụ thể.</dd>
+        <dt>MCP</dt><dd>Chuẩn chung để agent kết nối công cụ và dữ liệu bên ngoài, như cổng USB cho AI.</dd>
+        <dt>Harness</dt><dd>Phần khung bao quanh model: vòng lặp, công cụ, quản lý ngữ cảnh. Claude Code là một harness.</dd>
+        <dt>License</dt><dd>Giấy phép dùng mã nguồn. MIT, Apache-2.0 cho dùng thoải mái, kể cả thương mại.</dd>
+      </dl>
+    </section>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+        <input type="search" id="q" placeholder="Tìm theo tên, mô tả, topic hoặc tiếng Việt" aria-label="Tìm repo">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <select class="select" id="sort" aria-label="Sắp xếp">
+        <option value="rank">Thứ hạng trending</option>
+        <option value="gained">Sao tăng trong kỳ</option>
+        <option value="stars">Tổng số sao</option>
+        <option value="streak">Bám bảng lâu nhất</option>
+        <option value="pushed">Mới cập nhật code</option>
+      </select>
+      <select class="select" id="lang" aria-label="Ngôn ngữ"></select>
+      <label class="switch"><input type="checkbox" id="aiOnly" checked> Chỉ AI &amp; agent</label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Lọc theo nhóm"></div>
+    <p class="about" id="about"></p>
+    <div class="grid" id="list" aria-live="polite"></div>
+  </main>
+
+  <aside class="side right" aria-label="Thống kê nhanh">
+    <section class="panel"><h2>Tăng sao nhanh nhất</h2><ul class="rows" id="pTop"></ul></section>
+    <section class="panel"><h2>Mới vào bảng</h2><ul class="rows" id="pNew"></ul></section>
+    <section class="panel"><h2>Bám bảng lâu nhất</h2><ul class="rows" id="pStreak"></ul><p class="hint" id="pStreakHint"></p></section>
+    <section class="panel"><h2>Ngôn ngữ lập trình</h2><div id="pLang"></div></section>
+  </aside>
+</div>
+
+<dialog class="detail" id="detail" aria-labelledby="dName">
+  <div class="d-head">
+    <img class="avatar" id="dAvatar" alt="" width="40" height="40">
+    <h2 id="dName"></h2>
+    <button class="d-close" id="dClose" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </div>
+  <div class="d-body" id="dBody"></div>
+</dialog>
 
 <footer>
   <div class="wrap">
-    <span>Nguồn: <a href="https://github.com/trending" target="_blank" rel="noopener">GitHub Trending</a> và GitHub API. Số sao tăng tính theo kỳ đang xem.</span>
+    <span>Nguồn: <a href="https://github.com/trending" target="_blank" rel="noopener">GitHub Trending</a> và GitHub API. Giải thích tiếng Việt viết sẵn hoặc do Claude viết cho repo mới, có thể chưa chính xác tuyệt đối.</span>
     <span><a href="https://github.com/sangley97/trending-radar" target="_blank" rel="noopener">Mã nguồn</a> · Phong cách theo DESIGN.md của Linear (awesome-design-md)</span>
   </div>
 </footer>
 
 <script>
 const $ = id => document.getElementById(id);
-const AI_OFF = new Set(["other"]);
-const GROUP_COLORS = {security:"#eb5757",design:"#f2994a",orchestration:"#bb87fc",memory:"#4cb782",skills:"#5e6ad2",
-  tools:"#26b5ce",coding:"#828fff",framework:"#f2c94c",models:"#e979b8","ai-other":"#8a8f98",other:"#3e3e44"};
+const GROUP_COLORS = {security:"#eb5757",trading:"#27a644",design:"#f2994a",robotics:"#00b4ab",orchestration:"#bb87fc",memory:"#4cb782",
+  skills:"#5e6ad2",productivity:"#d9a03f",tools:"#26b5ce",learning:"#a3b1ff",coding:"#828fff",framework:"#f2c94c",models:"#e979b8",
+  "ai-other":"#8a8f98","learning-other":"#7c8699",game:"#9b8bb4",web:"#7a8fa6",desktop:"#7f9a8f",devtools:"#999173",other:"#4a4b52"};
 const LANG_COLORS = {Python:"#3572A5",TypeScript:"#3178c6",JavaScript:"#f1e05a",Go:"#00ADD8",Rust:"#dea584",Java:"#b07219",
   "C++":"#f34b7d",C:"#555555","C#":"#178600",Shell:"#89e051",HTML:"#e34c26",Swift:"#F05138",Kotlin:"#A97BFF",Ruby:"#701516",
   PHP:"#4F5D95",Dart:"#00B4AB",Zig:"#ec915c","Jupyter Notebook":"#DA5B0B",Vue:"#41b883",Lua:"#000080"};
 const PERIOD_LABEL = {daily:"hôm nay",weekly:"tuần này",monthly:"tháng này"};
+const HISTORY_DEPTH = 14; // số lần cào gần nhất dùng cho "bám bảng" và biểu đồ thứ hạng
 const ICON = {
   star:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg>',
   fork:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="1.6"/><circle cx="12" cy="3" r="1.6"/><circle cx="8" cy="13" r="1.6"/><path d="M4 4.6v1.4c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2V4.6M8 8v3.4"/></svg>',
   up:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>',
-  law:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v12M4 14h8M3 5h10M3 5l-2 5h4zM13 5l-2 5h4z"/></svg>'
+  law:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v12M4 14h8M3 5h10M3 5l-2 5h4zM13 5l-2 5h4z"/></svg>',
+  ext:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 2h5v5M14 2L7 9M12 9.5V13a1 1 0 01-1 1H3a1 1 0 01-1-1V5a1 1 0 011-1h3.5"/></svg>',
+  link:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 014 4l-1 1M9 11.5l-1 1a2.8 2.8 0 01-4-4l1-1"/></svg>'
 };
-const state = {period:"daily", date:"", group:"all", q:"", sort:"rank", lang:"", aiOnly:true};
-let index = {}, groups = [], groupById = {}, repos = [], previous = null, request = 0;
+const state = {period:"daily", date:"", group:"all", q:"", sort:"rank", lang:"", aiOnly:true, open:""};
+let index = {}, groups = [], groupById = {}, vi = {}, repos = [], previous = null, past = [], request = 0;
 
 const get = async url => { const r = await fetch(url, {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"") + "k" : String(n ?? 0);
-const groupOf = r => groupById[r.group] ? r.group : (AI_OFF.has(r.group) ? r.group : "ai-other");
-const isAi = r => !AI_OFF.has(groupOf(r));
+const groupOf = r => groupById[r.group] ? r.group : (r.group === "other" ? "other" : "ai-other");
+const isAi = r => (groupById[groupOf(r)] || {}).kind !== "other";
 const ago = iso => { if (!iso) return ""; const d = (Date.now() - new Date(iso)) / 864e5;
   return d < 1 ? "hôm nay" : d < 30 ? `${Math.floor(d)} ngày trước` : d < 365 ? `${Math.floor(d/30)} tháng trước` : `${Math.floor(d/365)} năm trước`; };
+const dayVi = iso => iso ? new Date(iso).toLocaleDateString("vi-VN", {day:"2-digit", month:"2-digit", year:"numeric"}) : "";
+const avatarOf = r => r.avatar || `https://github.com/${encodeURIComponent(r.name.split("/")[0])}.png?size=64`;
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+const pool = () => repos.filter(r => !state.aiOnly || isAi(r));
+// Số lần cào liên tiếp (tính từ ngày đang xem trở về trước) mà repo còn trong bảng.
+const streak = name => { let n = 0; for (const snap of past) { if (!snap.ranks.has(name)) break; n++; } return n; };
 
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (["daily","weekly","monthly"].includes(h.get("p"))) state.period = h.get("p");
   if (h.get("g")) state.group = h.get("g");
   if (h.get("all") === "1") state.aiOnly = false;
+  state.open = h.get("r") || "";
 }
 function writeHash() {
   const h = new URLSearchParams({p: state.period});
   if (state.group !== "all") h.set("g", state.group);
   if (!state.aiOnly) h.set("all", "1");
-  history.replaceState(null, "", "#" + h);
+  if (state.open) h.set("r", state.open);
+  window.history.replaceState(null, "", "#" + h);
 }
 
 function visible() {
   const q = state.q.trim().toLowerCase();
-  const rows = repos.filter(r => (!state.aiOnly || isAi(r))
-    && (state.group === "all" || groupOf(r) === state.group)
+  const rows = pool().filter(r => (state.group === "all" || groupOf(r) === state.group)
     && (!state.lang || r.language === state.lang)
-    && (!q || `${r.name} ${r.description} ${(r.topics||[]).join(" ")}`.toLowerCase().includes(q)));
-  const key = {rank: r => r.rank, gained: r => -r.gained, stars: r => -r.stars, pushed: r => -(Date.parse(r.pushed_at) || 0)}[state.sort];
+    && (!q || searchText(r).includes(q)));
+  const key = {rank: r => r.rank, gained: r => -r.gained, stars: r => -r.stars, streak: r => -streak(r.name),
+    pushed: r => -(Date.parse(r.pushed_at) || 0)}[state.sort];
   return rows.sort((a, b) => key(a) - key(b) || a.rank - b.rank);
 }
+function searchText(r) {
+  const v = vi[r.name] || {};
+  return `${r.name} ${r.description} ${(r.topics||[]).join(" ")} ${v.summary||""} ${v.use||""} ${v.who||""}`.toLowerCase();
+}
 
-function renderChips() {
-  const pool = repos.filter(r => !state.aiOnly || isAi(r));
-  const counts = {}; pool.forEach(r => counts[groupOf(r)] = (counts[groupOf(r)] || 0) + 1);
-  const list = [{id:"all", name:"Tất cả", about:"Mọi repo trong bảng trending của kỳ này."}, ...groups.filter(g => counts[g.id])];
-  if (!list.some(g => g.id === state.group)) state.group = "all";
-  $("chips").replaceChildren(...list.map(g => {
-    const b = el("button", "chip"); b.dataset.g = g.id; b.setAttribute("aria-pressed", g.id === state.group);
-    if (g.id !== "all") { const d = el("span", "gdot"); d.style.background = GROUP_COLORS[g.id] || "#8a8f98"; b.append(d); }
-    b.append(g.name, el("span", "n", g.id === "all" ? pool.length : counts[g.id]));
-    return b;
-  }));
-  const cur = list.find(g => g.id === state.group);
-  $("about").textContent = cur ? cur.about : "";
+function groupCounts() {
+  const counts = {}; pool().forEach(r => counts[groupOf(r)] = (counts[groupOf(r)] || 0) + 1);
+  return counts;
+}
+function groupButton(g, count, cls) {
+  const b = el("button", cls); b.dataset.g = g.id; b.setAttribute("aria-pressed", g.id === state.group);
+  if (g.id !== "all") { const d = el("span", "gdot"); d.style.background = GROUP_COLORS[g.id] || "#8a8f98"; b.append(d); }
+  b.append(el("span", "name", g.name), el("span", "n", count));
+  b.title = g.about || "";
+  return b;
+}
+const ALL = {id:"all", name:"Tất cả", about:"Mọi repo trong bảng trending của kỳ này."};
+
+function renderGroups() {
+  const counts = groupCounts(), total = pool().length;
+  const shown = groups.filter(g => !state.aiOnly || g.kind !== "other");
+  if (state.group !== "all" && !counts[state.group]) state.group = "all";
+  // Cột trái: đủ mọi nhóm, nhóm trống làm mờ để người xem biết bộ nhóm có những gì.
+  const nav = [groupButton(ALL, total, "gitem")];
+  for (const [kind, title] of [["ai", "AI & agent"], ["other", "Ngoài AI"]]) {
+    const list = shown.filter(g => g.kind === kind);
+    if (!list.length) continue;
+    nav.push(el("div", "gnav-title", title));
+    list.forEach(g => nav.push(groupButton(g, counts[g.id] || 0, "gitem" + (counts[g.id] ? "" : " zero"))));
+  }
+  $("groupNav").replaceChildren(...nav);
+  // Màn nhỏ: chỉ chip của nhóm có repo.
+  $("chips").replaceChildren(groupButton(ALL, total, "chip"), ...shown.filter(g => counts[g.id]).map(g => groupButton(g, counts[g.id], "chip")));
+  const cur = state.group === "all" ? ALL : groupById[state.group];
+  $("about").replaceChildren(el("b", null, cur.name + ": "), cur.about || "");
 }
 
 function card(r) {
   const [owner, name] = r.name.split("/");
+  const v = vi[r.name];
   const c = el("article", "card");
   const head = el("div", "card-head");
   const img = el("img", "avatar"); img.alt = ""; img.loading = "lazy"; img.width = img.height = 32;
-  img.src = r.avatar || `https://github.com/${encodeURIComponent(owner)}.png?size=64`;
-  img.onerror = () => { img.removeAttribute("src"); img.onerror = null; };
-  const title = el("div", "title"), link = el("a");
-  link.href = "https://github.com/" + r.name; link.target = "_blank"; link.rel = "noopener";
-  link.append(el("span", "owner", owner + " / "), name);
-  title.append(link);
-  head.append(img, title, el("span", "rank", "#" + r.rank));
+  img.src = avatarOf(r); img.onerror = () => { img.removeAttribute("src"); img.onerror = null; };
+  const title = el("div", "title"), open = el("button", "open");
+  open.append(el("span", "owner", owner + " / "), name);
+  open.onclick = () => openDetail(r.name);
+  title.append(open);
+  const gh = el("a", "gh"); gh.href = "https://github.com/" + r.name; gh.target = "_blank"; gh.rel = "noopener";
+  gh.innerHTML = ICON.ext; gh.setAttribute("aria-label", `Mở ${r.name} trên GitHub`); gh.title = "Mở trên GitHub";
+  head.append(img, title, el("span", "rank", "#" + r.rank), gh);
 
   const badges = el("div", "badges");
   const g = groupById[groupOf(r)];
   if (g) { const b = el("span", "badge"), d = el("span", "gdot"); d.style.background = GROUP_COLORS[g.id] || "#8a8f98"; b.append(d, g.name); badges.append(b); }
   if (previous && !previous.has(r.name)) badges.append(el("span", "badge new", "Mới vào bảng"));
+  const s = streak(r.name); if (s >= 3) badges.append(el("span", "badge streak", `${s} lần liên tiếp`));
   if (r.archived) badges.append(el("span", "badge warn", "Đã ngừng phát triển"));
-  (r.topics || []).slice(0, 4).forEach(t => badges.append(el("span", "topic", t)));
+  (r.topics || []).slice(0, 3).forEach(t => badges.append(el("span", "topic", t)));
 
   const meta = el("div", "meta");
-  const item = (html, text, cls) => { const s = el("span", cls); s.innerHTML = html; s.append(text); return s; };
-  if (r.language) { const s = el("span"), d = el("span", "ldot"); d.style.background = LANG_COLORS[r.language] || "#8a8f98"; s.append(d, r.language); meta.append(s); }
+  const item = (html, text, cls) => { const sp = el("span", cls); sp.innerHTML = html; sp.append(text); return sp; };
+  if (r.language) { const sp = el("span"), d = el("span", "ldot"); d.style.background = LANG_COLORS[r.language] || "#8a8f98"; sp.append(d, r.language); meta.append(sp); }
   meta.append(item(ICON.star, fmt(r.stars)));
   meta.append(item(ICON.up, `+${fmt(r.gained)} ${PERIOD_LABEL[state.period]}`, "gain"));
   meta.append(item(ICON.fork, fmt(r.forks)));
-  if (r.license && r.license !== "NOASSERTION") meta.append(item(ICON.law, r.license));
   if (r.pushed_at) meta.append(el("span", null, "Cập nhật " + ago(r.pushed_at)));
 
-  c.append(head, el("p", "desc" + (r.description ? "" : " empty"), r.description || "Chưa có mô tả."), badges, meta);
+  const text = v ? v.summary : r.description;
+  const desc = el("p", "desc" + (text ? "" : " empty"), text || "Chưa có mô tả.");
+  if (v && r.description) desc.title = r.description;
+  c.append(head, desc, badges, meta);
   return c;
 }
 
 function render() {
   renderStats();
-  renderChips();
+  renderGroups();
+  renderSide();
   const rows = visible();
   $("list").replaceChildren(...rows.map(card));
   if (!rows.length && repos.length) {
     const e = el("div", "empty-state", "Không có repo nào khớp bộ lọc.");
-    const b = el("button", null, "Bỏ bộ lọc");
+    const b = el("button", "btn", "Bỏ bộ lọc");
     b.onclick = () => { Object.assign(state, {group:"all", q:"", lang:"", aiOnly:false}); $("q").value = ""; $("lang").value = ""; $("aiOnly").checked = false; writeHash(); render(); };
     e.append(el("br"), b); $("list").append(e);
   }
@@ -287,28 +441,159 @@ function render() {
 
 function renderStats() {
   // "Mới vào" và "tăng mạnh nhất" theo công tắc "Chỉ AI & agent", để khớp với danh sách đang xem.
-  const ai = repos.filter(isAi), pool = state.aiOnly ? ai : repos;
-  const fresh = previous ? pool.filter(r => !previous.has(r.name)).length : null;
-  const top = [...pool].sort((a, b) => b.gained - a.gained)[0];
+  const p = pool();
+  const fresh = previous ? p.filter(r => !previous.has(r.name)).length : null;
+  const top = [...p].sort((a, b) => b.gained - a.gained)[0];
   $("sTotal").textContent = repos.length;
-  $("sAi").textContent = ai.length;
+  $("sAi").textContent = repos.filter(isAi).length;
   $("sNew").textContent = fresh == null ? "–" : fresh;
   $("sTop").textContent = top ? top.name.split("/")[1] : "–";
   $("sTopGain").textContent = top ? `tăng mạnh nhất: +${fmt(top.gained)} sao` : "tăng sao mạnh nhất";
 }
 
+function repoRow(r, value, cls) {
+  const li = el("li"), b = el("button", "row"), img = el("img");
+  img.alt = ""; img.loading = "lazy"; img.width = img.height = 22; img.src = avatarOf(r);
+  img.onerror = () => { img.removeAttribute("src"); img.onerror = null; };
+  b.append(img, el("span", "name", r.name.split("/")[1]), el("span", "val" + (cls ? " " + cls : ""), value));
+  b.title = r.name; b.onclick = () => openDetail(r.name);
+  li.append(b); return li;
+}
+function fillRows(id, items, empty) {
+  $(id).replaceChildren(...(items.length ? items : [el("li", "muted", empty)]));
+}
+
+function renderSide() {
+  const p = pool();
+  fillRows("pTop", [...p].sort((a, b) => b.gained - a.gained).slice(0, 5).map(r => repoRow(r, "+" + fmt(r.gained), "gain")), "Chưa có dữ liệu.");
+  fillRows("pNew", previous ? p.filter(r => !previous.has(r.name)).slice(0, 6).map(r => repoRow(r, "#" + r.rank)) : [],
+    previous ? "Không có repo mới so với lần cào trước." : "Chưa có lần cào trước để so sánh.");
+  const streaks = p.map(r => [r, streak(r.name)]).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] || a[0].rank - b[0].rank);
+  fillRows("pStreak", streaks.slice(0, 5).map(([r, n]) => repoRow(r, `${n} lần`)), past.length > 1 ? "Chưa repo nào ở lại quá một lần cào." : "Cần thêm vài ngày dữ liệu.");
+  $("pStreakHint").textContent = past.length ? `Tính trên ${past.length} lần cào gần nhất của bảng ${PERIOD_LABEL[state.period]}.` : "";
+
+  const langs = {}; p.forEach(r => { const l = r.language || "Không rõ"; langs[l] = (langs[l] || 0) + 1; });
+  const sorted = Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  $("pLang").replaceChildren(...sorted.map(([l, n]) => {
+    const row = el("div", "bar"), track = el("div", "track"), fill = el("div", "fill");
+    fill.style.width = (n / p.length * 100) + "%"; fill.style.background = LANG_COLORS[l] || "#62666d";
+    track.append(fill); row.append(el("span", null, l), el("span", null, `${n} · ${Math.round(n / p.length * 100)}%`), track);
+    return row;
+  }));
+}
+
+function findRepo(name) {
+  return repos.find(r => r.name === name) || past.map(s => s.repos.find(r => r.name === name)).find(Boolean);
+}
+
+function sparkline(name) {
+  // Thứ hạng qua các lần cào, cũ bên trái, mới bên phải. Hạng 1 nằm trên cùng.
+  const snaps = [...past].reverse(), W = 500, H = 72, pad = 10;
+  const ranks = snaps.map(s => s.ranks.get(name) ?? null);
+  const worst = Math.max(10, ...ranks.filter(Boolean));
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("class", "spark"); svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Thứ hạng qua các lần cào: " + snaps.map((s, i) => `${s.date} ${ranks[i] ? "hạng " + ranks[i] : "không có trong bảng"}`).join(", "));
+  const x = i => snaps.length === 1 ? W / 2 : pad + i * (W - 2 * pad) / (snaps.length - 1);
+  const y = r => pad + (r - 1) * (H - 2 * pad) / Math.max(1, worst - 1);
+  let d = "", pen = false;
+  ranks.forEach((r, i) => { if (r == null) { pen = false; return; } d += `${pen ? "L" : "M"}${x(i).toFixed(1)} ${y(r).toFixed(1)}`; pen = true; });
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", d); path.setAttribute("fill", "none"); path.setAttribute("stroke", "#828fff"); path.setAttribute("stroke-width", "2");
+  path.setAttribute("vector-effect", "non-scaling-stroke"); path.setAttribute("stroke-linejoin", "round");
+  svg.append(path);
+  ranks.forEach((r, i) => { if (r == null) return;
+    const c = document.createElementNS(ns, "circle"); c.setAttribute("cx", x(i)); c.setAttribute("cy", y(r)); c.setAttribute("r", "3");
+    c.setAttribute("fill", "#828fff"); c.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(c); });
+  return svg;
+}
+
+function section(title, ...children) {
+  const s = el("section", "d-sec"); s.append(el("h3", null, title), ...children); return s;
+}
+
+function renderDetail() {
+  const r = findRepo(state.open);
+  if (!r) return;
+  const v = vi[r.name], g = groupById[groupOf(r)];
+  $("dAvatar").src = avatarOf(r);
+  $("dName").textContent = r.name;
+  const body = [];
+
+  const badges = el("div", "badges");
+  if (g) { const b = el("span", "badge"), d = el("span", "gdot"); d.style.background = GROUP_COLORS[g.id] || "#8a8f98"; b.append(d, g.name); badges.append(b); }
+  const onBoard = repos.some(x => x.name === r.name);
+  badges.append(el("span", "badge", onBoard ? `Hạng #${r.rank} ${PERIOD_LABEL[state.period]}` : "Đã rời bảng"));
+  if (previous && onBoard && !previous.has(r.name)) badges.append(el("span", "badge new", "Mới vào bảng"));
+  if (r.archived) badges.append(el("span", "badge warn", "Đã ngừng phát triển"));
+  body.push(badges);
+
+  if (v) {
+    body.push(section("Là gì", el("p", null, v.summary)));
+    if (v.use) body.push(section("Dùng để làm gì", el("p", null, v.use)));
+    if (v.who) body.push(section("Phù hợp với ai", el("p", null, v.who)));
+  } else {
+    const p = el("p", null, "Chưa có giải thích tiếng Việt cho repo này. Lần cào tới sẽ bổ sung nếu đã bật tính năng dịch.");
+    p.className = "en"; body.push(section("Giải thích", p));
+  }
+  if (r.description) body.push(section("Mô tả gốc của tác giả", el("p", "en", r.description)));
+
+  const stats = el("div", "d-stats");
+  const stat = (value, label) => { const d = el("div"); d.append(el("b", null, value), el("small", null, label)); stats.append(d); };
+  stat(fmt(r.stars), "tổng sao");
+  stat("+" + fmt(r.gained), "sao " + PERIOD_LABEL[state.period]);
+  stat(fmt(r.forks), "fork");
+  stat(r.language || "–", "ngôn ngữ");
+  stat(r.license && r.license !== "NOASSERTION" ? r.license : "–", "giấy phép");
+  stat(r.created_at ? dayVi(r.created_at) : "–", "ngày tạo");
+  body.push(section("Số liệu", stats));
+
+  if (past.length) {
+    const legend = el("div", "spark-legend");
+    const last = past[past.length - 1], first = past[0];
+    legend.append(el("span", null, last.date), el("span", null, `Hạng 1 ở trên · ${streak(r.name)} lần liên tiếp gần nhất`), el("span", null, first.date));
+    body.push(section(`Thứ hạng ${past.length} lần cào gần nhất`, sparkline(r.name), legend));
+  }
+  if ((r.topics || []).length) {
+    const t = el("div", "badges"); r.topics.forEach(x => t.append(el("span", "topic", x))); body.push(section("Topic", t));
+  }
+
+  const actions = el("div", "d-actions");
+  const a = el("a", "btn primary"); a.href = "https://github.com/" + r.name; a.target = "_blank"; a.rel = "noopener";
+  a.innerHTML = ICON.ext; a.append("Mở trên GitHub"); actions.append(a);
+  const home = safeUrl(r.homepage);
+  if (home) { const h = el("a", "btn"); h.href = home; h.target = "_blank"; h.rel = "noopener nofollow"; h.innerHTML = ICON.ext; h.append("Trang chủ dự án"); actions.append(h); }
+  const copy = el("button", "btn"); copy.innerHTML = ICON.link; copy.append("Sao chép link");
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(location.href); copy.lastChild.textContent = "Đã sao chép"; } catch { copy.lastChild.textContent = "Không sao chép được"; } };
+  actions.append(copy);
+  body.push(actions);
+  if (r.pushed_at) body.push(el("p", "muted", `Code cập nhật lần cuối ${ago(r.pushed_at)} (${dayVi(r.pushed_at)}).`));
+  $("dBody").replaceChildren(...body);
+}
+
+function openDetail(name) {
+  state.open = name; writeHash(); renderDetail();
+  if (!$("detail").open) $("detail").showModal();
+  $("dBody").scrollTop = 0; $("detail").scrollTop = 0;
+}
+$("dClose").onclick = () => $("detail").close();
+$("detail").addEventListener("click", e => { if (e.target === $("detail")) $("detail").close(); }); // bấm ra ngoài để đóng
+$("detail").addEventListener("close", () => { state.open = ""; writeHash(); });
+
 async function load() {
   const mine = ++request, dates = index[state.period] || [];
   const date = dates.includes(state.date) ? state.date : dates[0];
-  repos = []; previous = null;
+  repos = []; previous = null; past = [];
   $("periodLabel").textContent = PERIOD_LABEL[state.period];
   if (!date) { $("status").textContent = "Chưa có dữ liệu. Hãy chạy workflow crawl trên GitHub Actions."; return render(); }
+  const recent = dates.slice(dates.indexOf(date), dates.indexOf(date) + HISTORY_DEPTH);
   try {
-    const older = dates[dates.indexOf(date) + 1];
     const [now, before] = await Promise.all([get(`data/history/${state.period}/${date}.json`),
-      older ? get(`data/history/${state.period}/${older}.json`).catch(() => null) : null]);
+      recent[1] ? get(`data/history/${state.period}/${recent[1]}.json`).catch(() => null) : null]);
     if (mine !== request) return;
     repos = now.repos; previous = before && new Set(before.repos.map(r => r.name));
+    past = [now, before].filter(Boolean).map(snap);
     const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
     const old = state.lang;
     $("lang").replaceChildren(new Option("Mọi ngôn ngữ", ""), ...langs.map(l => new Option(l, l)));
@@ -316,7 +601,18 @@ async function load() {
     $("status").textContent = `Cập nhật ${new Date(now.updated_at).toLocaleString("vi-VN", {dateStyle:"medium", timeStyle:"short"})}`;
   } catch { if (mine !== request) return; $("status").textContent = "Không tải được dữ liệu, thử tải lại trang."; }
   render();
+  if (state.open && findRepo(state.open)) openDetail(state.open);
+  // Các ngày cũ hơn tải sau, chỉ dùng cho "bám bảng" và biểu đồ thứ hạng.
+  if (recent.length > 2) {
+    const older = await Promise.all(recent.slice(2).map(d => get(`data/history/${state.period}/${d}.json`).catch(() => null)));
+    if (mine !== request) return;
+    const cut = older.findIndex(x => !x); // dừng ở ngày đầu tiên tải lỗi để chuỗi liên tiếp không bị sai
+    past.push(...(cut < 0 ? older : older.slice(0, cut)).map(snap));
+    render();
+    if ($("detail").open) renderDetail();
+  }
 }
+const snap = s => ({date: s.date, repos: s.repos, ranks: new Map(s.repos.map(r => [r.name, r.rank]))});
 
 function choosePeriod(p) {
   state.period = p; state.date = "";
@@ -325,20 +621,25 @@ function choosePeriod(p) {
   writeHash(); load();
 }
 
+const pickGroup = e => { const b = e.target.closest("[data-g]"); if (!b) return; state.group = b.dataset.g; writeHash(); render(); };
 $("periods").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) choosePeriod(b.dataset.p); });
 $("date").addEventListener("change", e => { state.date = e.target.value; load(); });
-$("chips").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b) return; state.group = b.dataset.g; writeHash(); render(); });
+$("chips").addEventListener("click", pickGroup);
+$("groupNav").addEventListener("click", pickGroup);
 $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
 $("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
 $("lang").addEventListener("change", e => { state.lang = e.target.value; render(); });
 $("aiOnly").addEventListener("change", e => { state.aiOnly = e.target.checked; writeHash(); render(); });
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
+  if (e.key === "/" && !$("detail").open && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
 });
 
 readHash(); $("aiOnly").checked = state.aiOnly;
-Promise.all([get("data/index.json").catch(() => ({})), get("data/groups.json").catch(() => [])]).then(([i, g]) => {
-  index = i; groups = g; groupById = Object.fromEntries(g.map(x => [x.id, x]));
+Promise.all([get("data/index.json").catch(() => ({})), get("data/groups.json").catch(() => []), get("data/vi.json").catch(() => ({}))]).then(([i, g, v]) => {
+  index = i; vi = v;
+  groups = g.map(x => ({kind: x.id === "other" ? "other" : "ai", ...x}));
+  groupById = Object.fromEntries(groups.map(x => [x.id, x]));
+  if (!groupById.other) groupById.other = {id:"other", name:"Khác", about:"", kind:"other"};
   choosePeriod(state.period);
 });
 </script>

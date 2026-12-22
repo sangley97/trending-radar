@@ -1,4 +1,4 @@
-import datetime as dt, json, pathlib, sys, tempfile, unittest
+import datetime as dt, json, pathlib, sys, tempfile, types, unittest, unittest.mock
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1]))
 import crawler
 
@@ -19,9 +19,15 @@ CASES = [
     ("NVIDIA/NOCA", "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser.", "tools"),
     ("pingdotgg/t3code", "The best way to control Claude Code, Codex and more from any computer or phone", "coding"),
     ("p-e-w/heretic", "Training-free language model modification: Remove censorship, suppress slop.", "models"),
-    ("HKUDS/Vibe-Trading", "Vibe-Trading: Your Personal Trading Agent", "ai-other"),
-    ("vitejs/vite", "Next generation frontend tooling. It's fast!", "other"),
-    ("someone/media-app", "Cross-platform client for videos, music and novels.", "other"),
+    ("HKUDS/Vibe-Trading", "Vibe-Trading: Your Personal Trading Agent", "trading"),
+    ("commaai/openpilot", "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system.", "robotics"),
+    ("fastrepl/anarlog", "Open-source, local-first AI notepad for private meetings.", "productivity"),
+    ("shanraisshan/claude-code-best-practice", "from vibe coding to agentic engineering - practice makes claude perfect", "learning"),
+    ("vitejs/vite", "Next generation frontend tooling. It's fast!", "web"),
+    ("horizon-rust/horizon", "Minecraft 26.3 rewritten in Rust.", "game"),
+    ("Ray-lea/Argus", "A modern task manager for Windows, built with Rust and GPUI Kit.", "desktop"),
+    ("someone/adult-app", "Cross-platform adult content client for images, videos and game resources", "other"),
+    ("someone/thing", "Something new and shiny.", "other"),
 ]
 
 class CrawlerTest(unittest.TestCase):
@@ -43,7 +49,7 @@ class CrawlerTest(unittest.TestCase):
         self.assertEqual(crawler.classify("demo/x", "A tool", ["mcp-server", "llm"]), "tools")
 
     def test_every_group_has_a_unique_id(self):
-        ids = [g["id"] for g in crawler.GROUPS] + [crawler.AI_OTHER["id"], crawler.OTHER["id"]]
+        ids = [g["id"] for g in crawler.GROUPS + crawler.OTHER_GROUPS] + [crawler.AI_OTHER["id"], crawler.OTHER["id"]]
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_enrich_prefers_api_numbers_and_keeps_gained(self):
@@ -83,6 +89,45 @@ class CrawlerTest(unittest.TestCase):
             self.assertEqual(json.loads((data / "index.json").read_text())["daily"], ["2026-01-02"])
             groups = json.loads((data / "groups.json").read_text(encoding="utf-8"))
             self.assertEqual(groups[-1]["id"], "other")
+            kinds = {g["id"]: g["kind"] for g in groups}
+            self.assertEqual((kinds["skills"], kinds["ai-other"], kinds["web"]), ("ai", "ai", "other"))
+
+    def test_explain_new_only_asks_for_missing_repos(self):
+        results = {"daily": [{"name": "a/known", "description": "x"}, {"name": "b/new", "description": "An agent"}],
+                   "weekly": [{"name": "b/new", "description": "An agent"}]}
+        vi = {"a/known": {"summary": "cũ", "use": "", "who": ""}}
+        reply = {"items": [{"name": "b/new", "summary": " Một agent. ", "use": "Làm việc.", "who": "Mọi người."},
+                           {"name": "c/invented", "summary": "?", "use": "?", "who": "?"}]}
+        client = FakeClient(json.dumps(reply, ensure_ascii=False))
+        self.assertEqual(crawler.explain_new(results, vi, client), 1)
+        sent = json.loads(client.calls[0]["messages"][0]["content"])
+        self.assertEqual([r["name"] for r in sent], ["b/new"])  # mỗi repo hỏi một lần, bỏ repo đã có
+        self.assertEqual(vi["b/new"]["summary"], "Một agent.")
+        self.assertNotIn("c/invented", vi)  # không nhận repo không được hỏi
+        self.assertEqual(vi["a/known"]["summary"], "cũ")
+
+    def test_explain_new_survives_errors_and_refusals(self):
+        results = {"daily": [{"name": "b/new", "description": ""}]}
+        self.assertEqual(crawler.explain_new(results, {}, FakeClient(error=OSError("down"))), 0)
+        self.assertEqual(crawler.explain_new(results, {}, FakeClient("{}", stop="refusal")), 0)
+
+    def test_explain_new_skips_without_key(self):
+        results = {"daily": [{"name": "b/new", "description": ""}]}
+        with unittest.mock.patch.dict("os.environ", {}, clear=True):
+            self.assertEqual(crawler.explain_new(results, {}), 0)
+
+class FakeClient:
+    """Giả lập anthropic.Anthropic() đủ cho explain_new."""
+    def __init__(self, text="", stop="end_turn", error=None):
+        self.calls, outer = [], self
+        class Messages:
+            def create(self, **kw):
+                outer.calls.append(kw)
+                if error:
+                    raise error
+                block = types.SimpleNamespace(type="text", text=text)
+                return types.SimpleNamespace(stop_reason=stop, content=[block])
+        self.beta = types.SimpleNamespace(messages=Messages())
 
 if __name__ == "__main__":
     unittest.main()

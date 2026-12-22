@@ -14,54 +14,91 @@ VN = dt.timezone(dt.timedelta(hours=7))
 USER_AGENT = "trending-radar (+github actions)"
 
 # Bộ nhóm. Thứ tự là thứ tự ưu tiên: repo khớp nhóm nào trước thì vào nhóm đó.
-# Mẫu được dò trên tên repo + mô tả + topic (chữ thường).
+# Mẫu được dò trên tên repo + mô tả trước, topic sau (chữ thường).
 GROUPS = [
     {"id": "security", "name": "Bảo mật & pentest",
-     "about": "Kiểm thử xâm nhập, săn lỗi, phân tích lỗ hổng bằng AI.",
-     "pattern": r"pentest|penetration test|red[- ]team|bug ?hunt|vulnerab|exploit|\bctf\b|security (audit|scan)|malware"},
-    {"id": "design", "name": "Thiết kế & media",
-     "about": "Giao diện, design system, ảnh, video, phim làm bằng AI hoặc agent.",
-     "pattern": r"design\.md|design system|\bui\b.*\b(generat|design)|video|film|image generat|motion graphic|\bdiagram"},
+     "about": "Kiểm thử xâm nhập, săn lỗi, quét lỗ hổng, kể cả lỗ hổng của chính model AI.",
+     "pattern": r"pentest|penetration test|red[- ]team|bug ?hunt|vulnerab|exploit|\bctf\b|security (audit|scan)|malware|cybersecurity"},
+    {"id": "trading", "name": "Tài chính & giao dịch",
+     "about": "Agent phân tích thị trường, backtest chiến lược, giao dịch chứng khoán và crypto.",
+     "pattern": r"trading|fintech|backtest|stock market|\bquant|crypto|portfolio|hedge fund"},
+    {"id": "design", "name": "Thiết kế & video",
+     "about": "Giao diện, design system, ảnh, video, phim và chuyển động làm bằng AI hoặc agent.",
+     "pattern": r"design\.md|design system|\bui\b.*\b(generat|design)|video|film|image generat|motion|\bdiagram|face swap|deepfake"},
+    {"id": "robotics", "name": "Robot & thị giác máy",
+     "about": "Xe tự lái, robot, nhận diện hình ảnh, mô hình người 3D.",
+     "pattern": r"robot|self-driving|autonomous driving|driver assist|perception|digital human|human models?|computer vision|\bslam\b|3d (model|reconstruct)"},
     {"id": "orchestration", "name": "Điều phối nhiều agent",
-     "about": "Chạy song song, chia việc, quản lý cả đội agent.",
+     "about": "Chạy song song, chia việc, quản lý cả đội agent cùng lúc.",
      "pattern": r"multi[- ]?agents?|orchestrat|swarm|fleet of|agent teams?|run .* agents? in parallel"},
     {"id": "memory", "name": "Bộ nhớ & ngữ cảnh",
-     "about": "Bộ nhớ lâu dài, quản lý context window, RAG, đồ thị tri thức.",
+     "about": "Bộ nhớ lâu dài, tiết kiệm context window, RAG, đồ thị tri thức.",
      "pattern": r"\bmemory\b|context window|context engineering|knowledge graph|\brag\b|retrieval"},
     {"id": "skills", "name": "Skill & plugin",
-     "about": "Skill, plugin, subagent, prompt cài thêm cho agent có sẵn.",
+     "about": "Skill, plugin, subagent, prompt cài thêm để agent có sẵn làm giỏi một việc cụ thể.",
      "pattern": r"\bskills?\b|\bplugins?\b|subagents?|claude\.md|agents\.md|system prompts?|slash commands?"},
+    {"id": "productivity", "name": "Trợ lý & năng suất",
+     "about": "Ghi chú, biên bản họp, tìm kiếm, trợ lý cá nhân chạy bằng AI.",
+     "pattern": r"personal assistant|notepad|note[- ]?tak|meeting|second brain|\bnotes?\b|email|calendar|social search"},
     {"id": "tools", "name": "Công cụ & MCP",
-     "about": "MCP server, trình duyệt cho agent, cào web, CLI để agent dùng.",
-     "pattern": r"\bmcp\b|model context protocol|browser|scrap|crawl|agent-native|computer[- ]use|sandbox"},
+     "about": "MCP server, trình duyệt cho agent, cào web, biến phần mềm thành CLI cho agent dùng.",
+     "pattern": r"\bmcp\b|model context protocol|browser|scrap|crawl|agent-native|computer[- ]use|sandbox|reverse engineer"},
+    {"id": "learning", "name": "Học & kinh nghiệm",
+     "about": "Hướng dẫn, best practice, tuyển tập kinh nghiệm dùng AI và agent.",
+     "pattern": r"best practices?|tutorial|course|roadmap|guide|cookbook|handbook|from vibe coding"},
     {"id": "coding", "name": "Agent lập trình",
-     "about": "Agent viết code, review code và công cụ điều khiển Claude Code, Codex, Cursor...",
+     "about": "Agent viết code, review code và app điều khiển Claude Code, Codex, Cursor...",
      "pattern": r"coding agents?|code agents?|claude code|\bcodex\b|opencode|cursor|gemini cli|\bharness|pair program|code review|terminal"},
     {"id": "framework", "name": "Framework xây agent",
      "about": "Thư viện, SDK để tự lập trình agent và ứng dụng LLM.",
      "pattern": r"(agent|llm) (framework|sdk|toolkit|platform)|(framework|sdk|toolkit|library) (for|to) (build|building)"},
     {"id": "models", "name": "Model & hạ tầng AI",
-     "about": "Model, tinh chỉnh, huấn luyện và hạ tầng để chạy AI.",
+     "about": "Model, tinh chỉnh, huấn luyện, chỉnh sửa model và hạ tầng để chạy AI.",
      "pattern": r"language models?|fine-?tun|\btraining\b|inference|quantiz|\bweights\b|\bdiffusion\b|\bgpus?\b|\bcuda\b|distributed file system"},
 ]
-# Repo phải có dấu hiệu liên quan AI thì mới vào các nhóm trên; không thì là "Ngoài AI".
+# Nhóm cho repo không liên quan AI. Cùng cách dò như trên.
+OTHER_GROUPS = [
+    {"id": "learning-other", "name": "Tài liệu & awesome list",
+     "about": "Sách, khoá học, lộ trình học, tuyển tập link hay.",
+     "pattern": r"awesome|tutorial|roadmap|interview|course|\bbooks?\b|cheat ?sheet|\blearn"},
+    {"id": "game", "name": "Game",
+     "about": "Game, engine làm game, giả lập.",
+     "pattern": r"\bgames?\b|minecraft|voxel|game engine|emulator|gamedev"},
+    {"id": "web", "name": "Web & frontend",
+     "about": "Framework CSS/JS, công cụ build, mọi thứ để làm web.",
+     "pattern": r"\bcss\b|\bhtml\b|frontend|front-end|web framework|build tool|dev server|\breact\b|\bvue\b|svelte|next\.?js|responsive|website"},
+    {"id": "desktop", "name": "Ứng dụng & hệ thống",
+     "about": "App desktop, app nhắn tin, công cụ quản lý máy tính.",
+     "pattern": r"task manager|desktop|client|\bwindows\b|macos|system monitor|native app|launcher|\bapp\b"},
+    {"id": "devtools", "name": "Công cụ lập trình",
+     "about": "CLI, database, trình biên dịch, DevOps.",
+     "pattern": r"\bcli\b|database|compiler|devops|kubernetes|docker|\bgit\b|editor|\bide\b|terminal|linter|package manager|runtime"},
+]
+# Repo phải có dấu hiệu liên quan AI thì mới vào GROUPS; không thì vào OTHER_GROUPS.
 AI_CONTEXT = (r"\bagents?\b|agentic|autonomous|\bharness|\bllms?\b|language models?|\bai\b|\bgpt\b|chatgpt|claude|anthropic|gemini|openai|"
               r"deepseek|qwen|ollama|copilot|cursor|\bcodex\b|\bmcp\b|vibe coding|machine learning|deep learning|"
               r"neural|deepfake|face swap|computer vision|perception|robotics|self-driving|driver assist")
 AI_OTHER = {"id": "ai-other", "name": "AI & agent khác", "about": "Dự án AI hoặc agent không thuộc các nhóm trên."}
-OTHER = {"id": "other", "name": "Ngoài AI", "about": "Repo trending không liên quan đến AI."}
+OTHER = {"id": "other", "name": "Khác", "about": "Repo ngoài AI chưa thuộc nhóm nào ở trên."}
+# Nội dung người lớn luôn vào "Khác", để không lẫn vào nhóm như "Game".
+ADULT = r"\badult\b|nsfw|hentai|成人"
+
+def _match(groups, own, tags):
+    # Tên và mô tả do tác giả viết là tín hiệu mạnh nhất; topic chỉ dùng khi chúng không khớp nhóm nào.
+    for text in (own, tags):
+        group = next((g["id"] for g in groups if re.search(g["pattern"], text)), None)
+        if group:
+            return group
+    return None
 
 def classify(name, desc, topics=()):
     own = f"{name.replace('-', ' ').replace('_', ' ')} {desc or ''}".lower()
     tags = " ".join(t.replace("-", " ") for t in topics or ()).lower()
-    if not re.search(AI_CONTEXT, f"{own} {tags}"):
+    if re.search(ADULT, own):
         return OTHER["id"]
-    # Tên và mô tả do tác giả viết là tín hiệu mạnh nhất; topic chỉ dùng khi chúng không khớp nhóm nào.
-    for text in (own, tags):
-        group = next((g["id"] for g in GROUPS if re.search(g["pattern"], text)), None)
-        if group:
-            return group
-    return AI_OTHER["id"]
+    if not re.search(AI_CONTEXT, f"{own} {tags}"):
+        return _match(OTHER_GROUPS, own, tags) or OTHER["id"]
+    return _match(GROUPS, own, tags) or AI_OTHER["id"]
 
 def number(text):
     m = re.search(r"[\d,]+", text or "")
@@ -161,7 +198,8 @@ def save(results, now, data=DATA):
 def write_index(data=DATA):
     index = {p: sorted((f.stem for f in (data / "history" / p).glob("*.json")), reverse=True) for p in PERIODS}
     (data / "index.json").write_text(json.dumps(index), encoding="utf-8")
-    groups = [{k: g[k] for k in ("id", "name", "about")} for g in GROUPS] + [AI_OTHER, OTHER]
+    pick = lambda g, kind: {"id": g["id"], "name": g["name"], "about": g["about"], "kind": kind}
+    groups = [pick(g, "ai") for g in GROUPS + [AI_OTHER]] + [pick(g, "other") for g in OTHER_GROUPS + [OTHER]]
     write_json(data / "groups.json", groups)
 
 def reclassify_history(data=DATA):
@@ -176,6 +214,70 @@ def reclassify_history(data=DATA):
         if changed:
             write_json(path, payload)
 
+# Giải thích tiếng Việt cho từng repo, lưu ở data/vi.json theo tên repo.
+# Repo đã có giải thích thì giữ nguyên; repo mới chỉ được viết khi có ANTHROPIC_API_KEY.
+VI_MODEL = "claude-opus-5-5"
+VI_LIMIT = 30  # tối đa số repo mới mỗi lần chạy
+VI_SCHEMA = {
+    "type": "object",
+    "properties": {"items": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"name": {"type": "string"}, "summary": {"type": "string"},
+                       "use": {"type": "string"}, "who": {"type": "string"}},
+        "required": ["name", "summary", "use", "who"], "additionalProperties": False}}},
+    "required": ["items"], "additionalProperties": False,
+}
+VI_PROMPT = """Bạn viết phần giải thích tiếng Việt cho một trang web liệt kê repo đang trending trên GitHub, dành cho người Việt.
+Với mỗi repo, viết ba trường bằng tiếng Việt tự nhiên, câu ngắn, giải thích thuật ngữ khi cần:
+- summary: một câu nói repo là gì.
+- use: một đến hai câu nói dùng để làm gì, điểm đáng chú ý. Repo về tấn công, deepfake hay nội dung nhạy cảm thì nhắc dùng có trách nhiệm.
+- who: phù hợp với ai, một cụm ngắn.
+Chỉ dựa vào thông tin được cho, không bịa tính năng. Giữ nguyên tên riêng và tên sản phẩm."""
+
+def load_vi(data=DATA):
+    path = data / "vi.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+def explain_new(results, vi, client=None, limit=VI_LIMIT):
+    """Viết giải thích tiếng Việt cho repo chưa có trong vi. Trả về số repo được thêm."""
+    missing = {}
+    for repos in results.values():
+        for r in repos:
+            if r["name"] not in vi and r["name"] not in missing:
+                missing[r["name"]] = {"name": r["name"], "description": r.get("description", ""),
+                                      "language": r.get("language", ""), "topics": r.get("topics", [])}
+    todo = list(missing.values())[:limit]
+    if not todo:
+        return 0
+    if client is None:
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            print(f"Bỏ qua giải thích tiếng Việt cho {len(todo)} repo mới: chưa có ANTHROPIC_API_KEY.")
+            return 0
+        import anthropic
+        client = anthropic.Anthropic()
+    try:
+        response = client.beta.messages.create(
+            model=VI_MODEL, max_tokens=16000,
+            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+            output_config={"effort": "low", "format": {"type": "json_schema", "schema": VI_SCHEMA}},
+            system=VI_PROMPT,
+            messages=[{"role": "user", "content": json.dumps(todo, ensure_ascii=False)}],
+        )
+        if response.stop_reason != "end_turn":
+            print(f"Không lấy được giải thích tiếng Việt (stop_reason={response.stop_reason}).", file=sys.stderr)
+            return 0
+        text = next(b.text for b in response.content if b.type == "text")
+        items = json.loads(text)["items"]
+    except Exception as e:  # Tính năng phụ: lỗi ở đây không được làm hỏng lần cào dữ liệu.
+        print(f"Lỗi khi viết giải thích tiếng Việt: {e}", file=sys.stderr)
+        return 0
+    added = 0
+    for item in items:
+        if item["name"] in missing and item["name"] not in vi:
+            vi[item["name"]] = {k: item[k].strip() for k in ("summary", "use", "who")}
+            added += 1
+    return added
+
 def main():
     results = {}
     for period in PERIODS:
@@ -189,6 +291,11 @@ def main():
     print("API lỗi:", failed)
     save(results, dt.datetime.now(VN))
     reclassify_history()
+    vi = load_vi()
+    added = explain_new(results, vi)
+    if added:
+        write_json(DATA / "vi.json", dict(sorted(vi.items())))
+    print("Giải thích tiếng Việt mới:", added)
 
 if __name__ == "__main__":
     main()

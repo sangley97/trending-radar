@@ -30,7 +30,7 @@
    "stars": 75057,
    "forks": 7269,
    "gained": 4857,
-   "group": "coding"
+   "group": "learning"
   },
   {
    "rank": 4,
@@ -60,7 +60,7 @@
    "stars": 3720,
    "forks": 404,
    "gained": 2750,
-   "group": "other"
+   "group": "desktop"
   },
   {
    "rank": 7,
@@ -70,7 +70,7 @@
    "stars": 32522,
    "forks": 1080,
    "gained": 11237,
-   "group": "other"
+   "group": "desktop"
   },
   {
    "rank": 8,
@@ -100,7 +100,7 @@
    "stars": 13034,
    "forks": 995,
    "gained": 2079,
-   "group": "ai-other"
+   "group": "productivity"
   },
   {
    "rank": 11,
@@ -120,7 +120,7 @@
    "stars": 66524,
    "forks": 11686,
    "gained": 2104,
-   "group": "ai-other"
+   "group": "robotics"
   },
   {
    "rank": 13,
@@ -140,7 +140,7 @@
    "stars": 15686,
    "forks": 2628,
    "gained": 3261,
-   "group": "other"
+   "group": "game"
   },
   {
    "rank": 15,
@@ -160,7 +160,7 @@
    "stars": 42209,
    "forks": 6738,
    "gained": 1452,
-   "group": "ai-other"
+   "group": "trading"
   }
  ]
 }

@@ -2,56 +2,121 @@
  {
   "id": "security",
   "name": "Bảo mật & pentest",
-  "about": "Kiểm thử xâm nhập, săn lỗi, phân tích lỗ hổng bằng AI."
+  "about": "Kiểm thử xâm nhập, săn lỗi, quét lỗ hổng, kể cả lỗ hổng của chính model AI.",
+  "kind": "ai"
+ },
+ {
+  "id": "trading",
+  "name": "Tài chính & giao dịch",
+  "about": "Agent phân tích thị trường, backtest chiến lược, giao dịch chứng khoán và crypto.",
+  "kind": "ai"
  },
  {
   "id": "design",
-  "name": "Thiết kế & media",
-  "about": "Giao diện, design system, ảnh, video, phim làm bằng AI hoặc agent."
+  "name": "Thiết kế & video",
+  "about": "Giao diện, design system, ảnh, video, phim và chuyển động làm bằng AI hoặc agent.",
+  "kind": "ai"
+ },
+ {
+  "id": "robotics",
+  "name": "Robot & thị giác máy",
+  "about": "Xe tự lái, robot, nhận diện hình ảnh, mô hình người 3D.",
+  "kind": "ai"
  },
  {
   "id": "orchestration",
   "name": "Điều phối nhiều agent",
-  "about": "Chạy song song, chia việc, quản lý cả đội agent."
+  "about": "Chạy song song, chia việc, quản lý cả đội agent cùng lúc.",
+  "kind": "ai"
  },
  {
   "id": "memory",
   "name": "Bộ nhớ & ngữ cảnh",
-  "about": "Bộ nhớ lâu dài, quản lý context window, RAG, đồ thị tri thức."
+  "about": "Bộ nhớ lâu dài, tiết kiệm context window, RAG, đồ thị tri thức.",
+  "kind": "ai"
  },
  {
   "id": "skills",
   "name": "Skill & plugin",
-  "about": "Skill, plugin, subagent, prompt cài thêm cho agent có sẵn."
+  "about": "Skill, plugin, subagent, prompt cài thêm để agent có sẵn làm giỏi một việc cụ thể.",
+  "kind": "ai"
+ },
+ {
+  "id": "productivity",
+  "name": "Trợ lý & năng suất",
+  "about": "Ghi chú, biên bản họp, tìm kiếm, trợ lý cá nhân chạy bằng AI.",
+  "kind": "ai"
  },
  {
   "id": "tools",
   "name": "Công cụ & MCP",
-  "about": "MCP server, trình duyệt cho agent, cào web, CLI để agent dùng."
+  "about": "MCP server, trình duyệt cho agent, cào web, biến phần mềm thành CLI cho agent dùng.",
+  "kind": "ai"
+ },
+ {
+  "id": "learning",
+  "name": "Học & kinh nghiệm",
+  "about": "Hướng dẫn, best practice, tuyển tập kinh nghiệm dùng AI và agent.",
+  "kind": "ai"
  },
  {
   "id": "coding",
   "name": "Agent lập trình",
-  "about": "Agent viết code, review code và công cụ điều khiển Claude Code, Codex, Cursor..."
+  "about": "Agent viết code, review code và app điều khiển Claude Code, Codex, Cursor...",
+  "kind": "ai"
  },
  {
   "id": "framework",
   "name": "Framework xây agent",
-  "about": "Thư viện, SDK để tự lập trình agent và ứng dụng LLM."
+  "about": "Thư viện, SDK để tự lập trình agent và ứng dụng LLM.",
+  "kind": "ai"
  },
  {
   "id": "models",
   "name": "Model & hạ tầng AI",
-  "about": "Model, tinh chỉnh, huấn luyện và hạ tầng để chạy AI."
+  "about": "Model, tinh chỉnh, huấn luyện, chỉnh sửa model và hạ tầng để chạy AI.",
+  "kind": "ai"
  },
  {
   "id": "ai-other",
   "name": "AI & agent khác",
-  "about": "Dự án AI hoặc agent không thuộc các nhóm trên."
+  "about": "Dự án AI hoặc agent không thuộc các nhóm trên.",
+  "kind": "ai"
+ },
+ {
+  "id": "learning-other",
+  "name": "Tài liệu & awesome list",
+  "about": "Sách, khoá học, lộ trình học, tuyển tập link hay.",
+  "kind": "other"
+ },
+ {
+  "id": "game",
+  "name": "Game",
+  "about": "Game, engine làm game, giả lập.",
+  "kind": "other"
+ },
+ {
+  "id": "web",
+  "name": "Web & frontend",
+  "about": "Framework CSS/JS, công cụ build, mọi thứ để làm web.",
+  "kind": "other"
+ },
+ {
+  "id": "desktop",
+  "name": "Ứng dụng & hệ thống",
+  "about": "App desktop, app nhắn tin, công cụ quản lý máy tính.",
+  "kind": "other"
+ },
+ {
+  "id": "devtools",
+  "name": "Công cụ lập trình",
+  "about": "CLI, database, trình biên dịch, DevOps.",
+  "kind": "other"
  },
  {
   "id": "other",
-  "name": "Ngoài AI",
-  "about": "Repo trending không liên quan đến AI."
+  "name": "Khác",
+  "about": "Repo ngoài AI chưa thuộc nhóm nào ở trên.",
+  "kind": "other"
  }
 ]

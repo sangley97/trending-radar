@@ -1,0 +1,237 @@
+{
+ "NVIDIA/NOCA": {
+  "summary": "Agent của NVIDIA biết tự dùng máy tính: bấm chuột, gõ phím trên desktop, trình duyệt và terminal.",
+  "use": "Giao cho AI các việc thao tác máy tính lặp đi lặp lại. Agent chạy trên một máy riêng biệt nên không đụng vào máy chính của bạn.",
+  "who": "Người làm tự động hoá, kỹ sư thử nghiệm agent dùng máy tính."
+ },
+ "google/GNM": {
+  "summary": "Bộ mô hình người 3D có tham số của Google, bắt đầu với mô hình đầu người GNM Head.",
+  "use": "Dựng và điều khiển khuôn mặt, đầu người 3D cho nhân vật số, avatar, nhận diện cử động khuôn mặt.",
+  "who": "Người làm đồ hoạ 3D, thị giác máy tính, nhân vật ảo."
+ },
+ "deepseek-ai/3FS": {
+  "summary": "Hệ thống file phân tán tốc độ cao của DeepSeek, làm riêng cho việc huấn luyện và chạy AI.",
+  "use": "Lưu và đọc dữ liệu cực nhanh trên cả cụm máy GPU, giúp huấn luyện model lớn không bị nghẽn ổ đĩa.",
+  "who": "Kỹ sư hạ tầng AI, đội vận hành cụm GPU."
+ },
+ "kalil0321/reverse-api-engineer": {
+  "summary": "Công cụ dò ngược một website để tạo ra thư viện gọi API có kiểu dữ liệu rõ ràng.",
+  "use": "Khi web không có API công khai, công cụ này quan sát cách web gọi máy chủ rồi viết sẵn code client cho bạn. Chạy được với Claude Code, Codex, Cursor, OpenCode.",
+  "who": "Lập trình viên cần lấy dữ liệu hoặc tự động hoá một website."
+ },
+ "google/skills": {
+  "summary": "Bộ skill chính thức của Google cho agent, về các sản phẩm và công nghệ của Google.",
+  "use": "Cài vào agent để nó biết cách làm việc đúng chuẩn với Google Cloud và các dịch vụ khác của Google.",
+  "who": "Người dùng Claude Code, Gemini CLI... làm việc với hệ sinh thái Google."
+ },
+ "sickn33/agentic-awesome-skills": {
+  "summary": "Kho gần 3.900 skill dùng lại được cho Claude Code, Codex, Cursor và Gemini CLI.",
+  "use": "Tìm và cài skill có sẵn thay vì tự viết. Phần AAS Core giúp agent tự chọn skill phù hợp từ danh mục trên máy.",
+  "who": "Ai đang dùng agent lập trình và muốn mở rộng khả năng của nó nhanh."
+ },
+ "HKUDS/Vibe-Trading": {
+  "summary": "Agent giao dịch cá nhân: nhiều agent AI cùng phân tích thị trường và chạy thử chiến lược.",
+  "use": "Mô tả ý tưởng giao dịch bằng lời, agent sẽ viết chiến lược, backtest trên dữ liệu cũ và báo cáo kết quả. Chỉ nên dùng để nghiên cứu, không phải lời khuyên đầu tư.",
+  "who": "Người học giao dịch định lượng, nhà nghiên cứu fintech."
+ },
+ "NVIDIA/garak": {
+  "summary": "Máy quét lỗ hổng cho model ngôn ngữ (LLM) của NVIDIA.",
+  "use": "Tự động thử hàng loạt kiểu tấn công lên chatbot hoặc model của bạn: lách luật, rò rỉ dữ liệu, bịa thông tin... rồi báo cáo điểm yếu.",
+  "who": "Đội bảo mật, người triển khai chatbot cho doanh nghiệp."
+ },
+ "google-research/harness2": {
+  "summary": "Dự án nghiên cứu của Google Research về harness, tức phần khung bao quanh model để biến nó thành agent.",
+  "use": "Repo chưa có mô tả. Đáng xem nếu bạn quan tâm cách Google thiết kế vòng lặp agent, công cụ và quản lý ngữ cảnh.",
+  "who": "Người nghiên cứu và xây dựng agent."
+ },
+ "alibaba/open-code-review": {
+  "summary": "Công cụ review code của Alibaba, kết hợp quy trình cố định với agent LLM.",
+  "use": "Tự động đọc pull request, chỉ ra lỗi đến từng dòng. Phần quy trình cố định giúp kết quả ổn định hơn so với chỉ hỏi AI.",
+  "who": "Đội phát triển muốn tự động hoá review code."
+ },
+ "openhackai/OpenHack": {
+  "summary": "Harness mã nguồn mở cho kiểm thử xâm nhập (pentest) bằng AI.",
+  "use": "Cho agent AI chạy các bước pentest, quét mã nguồn tìm lỗ hổng. Chỉ dùng trên hệ thống bạn được phép kiểm thử.",
+  "who": "Pentester, đội bảo mật, người chơi CTF."
+ },
+ "MengTo/Skills": {
+  "summary": "Bộ skill cho designer và người làm sản phẩm dùng Codex, Claude, Cursor, của tác giả khoá học DesignCode.",
+  "use": "Giúp agent lập trình làm giao diện đẹp và có gu thiết kế hơn.",
+  "who": "Designer biết code, người làm sản phẩm dùng agent để dựng giao diện."
+ },
+ "1jehuang/jcode": {
+  "summary": "Harness cho agent lập trình viết bằng Rust, chạy nhanh, làm cho việc chạy nhiều agent cùng lúc.",
+  "use": "Thay cho các CLI agent quen thuộc khi bạn cần chạy nhiều agent song song trên một dự án.",
+  "who": "Lập trình viên dùng agent nhiều, thích công cụ dòng lệnh."
+ },
+ "twbs/bootstrap": {
+  "summary": "Bootstrap, framework HTML, CSS, JavaScript phổ biến nhất để làm web.",
+  "use": "Dựng nhanh giao diện web responsive (tự co giãn theo màn hình điện thoại) bằng các thành phần có sẵn.",
+  "who": "Người mới học làm web, lập trình viên cần giao diện nhanh."
+ },
+ "nextlevelbuilder/ui-ux-pro-max-skill": {
+  "summary": "Skill cho AI giúp thiết kế giao diện UI/UX chuyên nghiệp trên nhiều nền tảng.",
+  "use": "Cài vào Claude Code, Cursor, Copilot... để agent biết chọn màu, chữ, bố cục và làm giao diện đẹp hơn.",
+  "who": "Người dùng agent lập trình muốn giao diện bớt \"nhìn là biết AI làm\"."
+ },
+ "fastrepl/anarlog": {
+  "summary": "Ứng dụng ghi chú cuộc họp bằng AI, chạy ngay trên máy, không cần bot vào phòng họp.",
+  "use": "Ghi và tóm tắt cuộc họp riêng tư; dữ liệu lưu trong SQLite trên máy, tự dùng API key của bạn. Là lựa chọn mã nguồn mở thay cho Granola.",
+  "who": "Người họp nhiều và cần giữ dữ liệu riêng tư."
+ },
+ "earendil-works/pi": {
+  "summary": "Bộ công cụ agent AI: một API chung cho nhiều LLM, vòng lặp agent, giao diện terminal và agent lập trình.",
+  "use": "Dùng làm agent lập trình trên terminal, hoặc lấy từng phần để tự xây agent của mình.",
+  "who": "Lập trình viên muốn agent gọn, dễ tuỳ biến."
+ },
+ "Jakubantalik/transitions.dev": {
+  "summary": "Thư viện hơn 43 hiệu ứng chuyển cảnh giao diện, kèm skill để agent dùng.",
+  "use": "Cho agent thêm hiệu ứng chuyển động mượt vào web hoặc app mà không phải tự viết từ đầu.",
+  "who": "Designer, lập trình viên frontend."
+ },
+ "vitejs/vite": {
+  "summary": "Vite, công cụ build cho frontend thế hệ mới, nổi tiếng vì rất nhanh.",
+  "use": "Chạy máy chủ dev với tải lại tức thì khi sửa code, và đóng gói web để đưa lên mạng. Nền tảng của nhiều framework như Vue, SvelteKit.",
+  "who": "Lập trình viên web."
+ },
+ "Leonxlnx/cinetic": {
+  "summary": "Làm phim giới thiệu sản phẩm và đồ hoạ chuyển động bằng code, do agent lập trình đạo diễn.",
+  "use": "Mô tả video bạn muốn, agent viết code (dùng Remotion) rồi xuất ra phim ra mắt sản phẩm.",
+  "who": "Người làm marketing, startup cần video giới thiệu."
+ },
+ "hacksider/Deep-Live-Cam": {
+  "summary": "Đổi khuôn mặt theo thời gian thực và làm video deepfake chỉ từ một tấm ảnh.",
+  "use": "Thay mặt trên webcam hoặc video. Cần dùng có trách nhiệm: chỉ dùng mặt của người đã đồng ý, không dùng để lừa đảo hay mạo danh.",
+  "who": "Người làm hiệu ứng, nghiên cứu thị giác máy tính."
+ },
+ "BaaRai/ARTEX": {
+  "summary": "Hệ thống pentest tự động bằng AI, tự cài trên máy chủ của bạn, dùng được nhiều loại model.",
+  "use": "Agent tự quét và kiểm thử hệ thống, mọi phát hiện đều kèm bằng chứng. Chỉ chạy trên hệ thống bạn được phép kiểm thử.",
+  "who": "Pentester, người săn bug bounty, đội bảo mật."
+ },
+ "openai/plugins": {
+  "summary": "Kho plugin chính thức của OpenAI.",
+  "use": "Xem và cài plugin để mở rộng Codex và các công cụ của OpenAI.",
+  "who": "Người dùng Codex, ChatGPT."
+ },
+ "elementalsouls/Claude-BugHunter": {
+  "summary": "Bộ skill cho Claude Code để săn bug và red team: 88 skill, 17 lệnh, 681 mẫu báo cáo lỗi đã công khai.",
+  "use": "Biến Claude Code thành trợ lý săn bug bounty, có sẵn quy trình và mẫu lỗi thật để tham khảo. Chỉ dùng trên mục tiêu được phép.",
+  "who": "Người săn bug bounty, pentester."
+ },
+ "p-e-w/heretic": {
+  "summary": "Chỉnh sửa model ngôn ngữ mà không cần huấn luyện lại: bỏ kiểm duyệt, giảm văn sáo rỗng, bớt nịnh người dùng.",
+  "use": "Tạo phiên bản model mở ít từ chối và trả lời thẳng hơn. Repo đã được lưu trữ, không còn phát triển.",
+  "who": "Người chạy model trên máy, nhà nghiên cứu model."
+ },
+ "stablyai/orca": {
+  "summary": "Chạy cả đội bot AI bằng chính gói thuê bao bạn đang có (Claude Code, Codex, Grok...).",
+  "use": "Quản lý nhiều agent cùng lúc từ máy tính, điện thoại hoặc máy chủ từ xa.",
+  "who": "Người dùng nhiều agent, muốn giao việc khi không ngồi máy."
+ },
+ "mvanhorn/last30days-skill": {
+  "summary": "Skill cho agent tìm hiểu bất kỳ chủ đề nào trên Reddit, X, YouTube, TikTok, Hacker News và hơn 15 nguồn khác.",
+  "use": "Hỏi agent \"30 ngày qua người ta nói gì về X\", nó sẽ tìm trên mạng xã hội và tổng hợp lại.",
+  "who": "Người làm nội dung, nghiên cứu thị trường, theo dõi xu hướng."
+ },
+ "VoltAgent/awesome-design-md": {
+  "summary": "Tuyển tập file DESIGN.md phân tích design system của các thương hiệu nổi tiếng.",
+  "use": "Thả một file vào dự án, agent lập trình sẽ làm giao diện theo đúng phong cách đó. Trang Trending Radar này cũng dùng một file từ đây.",
+  "who": "Ai dùng agent để làm web và muốn giao diện có phong cách rõ ràng."
+ },
+ "pingdotgg/t3code": {
+  "summary": "Ứng dụng điều khiển Claude Code, Codex và các agent khác từ bất kỳ máy tính hay điện thoại nào.",
+  "use": "Giao việc và theo dõi agent lập trình từ xa, không cần ngồi trước máy đang chạy agent.",
+  "who": "Lập trình viên dùng agent hằng ngày."
+ },
+ "mksglu/context-mode": {
+  "summary": "Plugin miễn phí giữ kết quả công cụ ra khỏi context window của agent lập trình.",
+  "use": "Thay vì nhét hết kết quả lệnh vào ngữ cảnh, plugin lưu chúng vào SQLite và cho agent tìm khi cần, giảm tới 99% dung lượng. Agent nhớ lâu hơn và tốn ít token hơn.",
+  "who": "Người dùng Claude Code hay bị đầy ngữ cảnh."
+ },
+ "cursor/plugins": {
+  "summary": "Đặc tả plugin của Cursor và các plugin chính thức.",
+  "use": "Tham khảo cách viết plugin cho Cursor và cài các plugin do Cursor làm.",
+  "who": "Người dùng và người làm plugin cho Cursor."
+ },
+ "HKUDS/CLI-Anything": {
+  "summary": "Biến mọi phần mềm thành dạng agent dùng được qua dòng lệnh (CLI).",
+  "use": "Tạo CLI cho các phần mềm vốn chỉ có giao diện bấm chuột, để agent AI điều khiển được chúng.",
+  "who": "Người xây agent, làm tự động hoá."
+ },
+ "google-labs-code/stitch-skills": {
+  "summary": "Thư viện skill đi kèm MCP server của Stitch (công cụ thiết kế giao diện bằng AI của Google).",
+  "use": "Giúp agent lập trình dùng Stitch để thiết kế và dựng giao diện. Theo chuẩn Agent Skills nên chạy được trên nhiều agent.",
+  "who": "Người dùng Stitch, làm giao diện với agent."
+ },
+ "lemomo-ai/lemo-opuscar": {
+  "summary": "Hộp đồ nghề phong cách phim làm bằng code cho Claude Code: 99 phong cách có sẵn và tự tạo thêm được.",
+  "use": "Mỗi phong cách gồm một prompt và một phim mẫu làm hoàn toàn bằng code. Dùng để làm phim ngắn, hoạt hình bằng agent.",
+  "who": "Người làm video, phim ngắn bằng AI."
+ },
+ "anthropics/skills": {
+  "summary": "Kho Agent Skills công khai của Anthropic.",
+  "use": "Skill mẫu và skill chính thức cho Claude: làm file Word, Excel, PowerPoint, PDF, thiết kế... Cũng là nơi học cách viết skill đúng chuẩn.",
+  "who": "Người dùng Claude, người muốn tự viết skill."
+ },
+ "obra/superpowers": {
+  "summary": "Bộ skill kiêm phương pháp phát triển phần mềm cho agent: lên kế hoạch, viết test trước, chia việc cho subagent.",
+  "use": "Cài vào Claude Code để agent làm việc có quy trình hơn: brainstorm, viết kế hoạch, TDD, review trước khi báo xong.",
+  "who": "Lập trình viên muốn agent làm việc cẩn thận, ít lỗi hơn."
+ },
+ "heygen-com/hyperframes": {
+  "summary": "Trình biên tập video AI mã nguồn mở của HeyGen: viết HTML, xuất ra MP4.",
+  "use": "Sửa, tạo hoặc làm lại video bằng Claude Code, Codex hoặc ứng dụng HyperFrames Studio.",
+  "who": "Người làm video, marketing, lập trình viên làm video tự động."
+ },
+ "shanraisshan/claude-code-best-practice": {
+  "summary": "Tuyển tập kinh nghiệm dùng Claude Code, từ vibe coding đến làm kỹ sư agent bài bản.",
+  "use": "Học cách viết CLAUDE.md, dùng skill, subagent, hook và quy trình làm việc hiệu quả với Claude Code.",
+  "who": "Người mới và người đang dùng Claude Code."
+ },
+ "BitterSecurity/Decepticon": {
+  "summary": "Agent hack tự động cho red team.",
+  "use": "Mô phỏng kẻ tấn công thật để kiểm tra khả năng phòng thủ của tổ chức. Chỉ dùng khi được phép.",
+  "who": "Đội red team, nhà nghiên cứu bảo mật."
+ },
+ "danieldaeschle/rusty-teams": {
+  "summary": "Ứng dụng chat Microsoft Teams viết lại bằng Rust, chạy nhanh và nhẹ.",
+  "use": "Thay cho app Teams chính thức khi bạn thấy nó nặng và chậm.",
+  "who": "Người phải dùng Teams hằng ngày."
+ },
+ "Ray-lea/Argus": {
+  "summary": "Trình quản lý tác vụ (Task Manager) hiện đại cho Windows, viết bằng Rust.",
+  "use": "Xem và quản lý tiến trình, theo dõi CPU, RAM với giao diện đẹp và nhẹ hơn Task Manager mặc định.",
+  "who": "Người dùng Windows, nhất là Windows 11."
+ },
+ "google-gemini/gemini-skills": {
+  "summary": "Bộ skill cho Gemini API, SDK và làm việc với model, agent của Google.",
+  "use": "Giúp agent lập trình viết code gọi Gemini API đúng cách.",
+  "who": "Lập trình viên làm ứng dụng với Gemini."
+ },
+ "twobirdsfly/Hentai-Park": {
+  "summary": "Ứng dụng tổng hợp nội dung người lớn, chạy trên nhiều nền tảng.",
+  "use": "Nội dung 18+. Được liệt kê vì đang trending, trang này không khuyến nghị.",
+  "who": "Chỉ dành cho người trưởng thành."
+ },
+ "mattpocock/skills": {
+  "summary": "Bộ skill \"cho kỹ sư thật sự\" của Matt Pocock, lấy thẳng từ thư mục .agents của tác giả.",
+  "use": "Tham khảo và dùng lại các skill mà một lập trình viên TypeScript nổi tiếng đang dùng hằng ngày.",
+  "who": "Lập trình viên TypeScript, người dùng agent lập trình."
+ },
+ "commaai/openpilot": {
+  "summary": "Hệ điều hành cho robot, hiện dùng để nâng cấp hệ thống hỗ trợ lái trên hơn 300 mẫu xe.",
+  "use": "Thêm tính năng giữ làn, tự điều chỉnh tốc độ cho xe được hỗ trợ, cần thiết bị của comma.ai.",
+  "who": "Người mê xe và công nghệ tự lái, kỹ sư robot."
+ },
+ "horizon-rust/horizon": {
+  "summary": "Minecraft phiên bản 26.3 được viết lại bằng Rust.",
+  "use": "Dự án làm lại game để chạy nhanh hơn, cũng là nơi học cách làm game engine voxel.",
+  "who": "Người chơi Minecraft, người học làm game."
+ },
+ "0x4m4/hexstrike-ai": {
+  "summary": "MCP server cho phép agent AI (Claude, GPT, Copilot...) tự chạy hơn 150 công cụ an ninh mạng.",
+  "use": "Tự động hoá pentest, săn lỗi bằng cách để agent gọi các công cụ bảo mật quen thuộc. Chỉ dùng khi được phép.",
+  "who": "Pentester, đội bảo mật."
+ }
+}

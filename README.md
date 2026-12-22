@@ -19,21 +19,22 @@ Trang Trending hiện chỉ hiện khoảng 15–25 repo mỗi kỳ, nên số r
 Repo phải có dấu hiệu liên quan AI thì mới vào các nhóm AI. Nhóm được chọn theo thứ tự ưu tiên dưới đây.
 Tên và mô tả repo được xét trước, topic chỉ dùng khi tên và mô tả không khớp nhóm nào.
 
-| Nhóm | Gồm |
-|---|---|
-| Bảo mật & pentest | Kiểm thử xâm nhập, săn lỗi, phân tích lỗ hổng bằng AI |
-| Thiết kế & media | Giao diện, design system, ảnh, video, phim làm bằng AI hoặc agent |
-| Điều phối nhiều agent | Chạy song song, chia việc, quản lý cả đội agent |
-| Bộ nhớ & ngữ cảnh | Bộ nhớ lâu dài, context window, RAG, đồ thị tri thức |
-| Skill & plugin | Skill, plugin, subagent, prompt cài thêm cho agent |
-| Công cụ & MCP | MCP server, trình duyệt cho agent, cào web, CLI cho agent |
-| Agent lập trình | Agent viết code, review code, công cụ điều khiển Claude Code, Codex, Cursor |
-| Framework xây agent | Thư viện, SDK để tự lập trình agent |
-| Model & hạ tầng AI | Model, tinh chỉnh, huấn luyện, hạ tầng chạy AI |
-| AI & agent khác | Dự án AI không thuộc các nhóm trên |
-| Ngoài AI | Repo trending không liên quan AI |
+**AI & agent:** Bảo mật & pentest · Tài chính & giao dịch · Thiết kế & video · Robot & thị giác máy ·
+Điều phối nhiều agent · Bộ nhớ & ngữ cảnh · Skill & plugin · Trợ lý & năng suất · Công cụ & MCP ·
+Học & kinh nghiệm · Agent lập trình · Framework xây agent · Model & hạ tầng AI · AI & agent khác.
 
-Muốn sửa nhóm: sửa `GROUPS` và `AI_CONTEXT` trong `crawler.py`. Lần chạy sau sẽ tự phân nhóm lại toàn bộ dữ liệu cũ.
+**Ngoài AI:** Tài liệu & awesome list · Game · Web & frontend · Ứng dụng & hệ thống · Công cụ lập trình · Khác.
+
+Mô tả từng nhóm nằm trong `GROUPS` và `OTHER_GROUPS` ở `crawler.py` (cũng hiện trên trang khi chọn nhóm).
+Muốn sửa nhóm: sửa hai danh sách đó và `AI_CONTEXT`. Lần chạy sau sẽ tự phân nhóm lại toàn bộ dữ liệu cũ.
+
+## Giải thích tiếng Việt
+`data/vi.json` chứa phần giải thích tiếng Việt cho từng repo (là gì, dùng để làm gì, phù hợp với ai).
+Các repo hiện có đã được viết sẵn. Với repo mới, crawler gọi Claude (`claude-opus-5-5`) để viết thêm,
+**chỉ khi** repo có secret `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions → New repository secret).
+Không có secret thì crawler bỏ qua bước này, trang vẫn chạy và hiện mô tả gốc tiếng Anh.
+Mỗi lần chạy viết tối đa 30 repo trong một lần gọi API. Sửa tay `data/vi.json` nếu muốn chỉnh câu chữ;
+repo đã có giải thích sẽ không bị viết đè.
 
 ## Giao diện
 Phong cách lấy từ DESIGN.md của Linear trong repo trending
