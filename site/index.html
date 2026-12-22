@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trending Radar</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--mut:#656d76;--line:#d0d7de;--card:#f6f8fa;--acc:#0969da}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8d96a0;--line:#30363d;--card:#161b22;--acc:#4493f8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:20px}h1{margin:0;font-size:22px}
+.mut{color:var(--mut);font-size:13px}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+button,select,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}input[type=search]{flex:1;min-width:180px}
+article{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px}
+a{color:var(--acc);font-weight:600;text-decoration:none;overflow-wrap:anywhere}p{margin:4px 0}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 8px;font-size:12px;margin-left:6px}
+</style>
+</head>
+<body><main>
+<h1>Trending Radar</h1><div class="mut" id="status">Đang tải…</div>
+<div class="bar" id="periods">
+<button data-p="daily">Hôm nay</button><button data-p="weekly">Tuần</button><button data-p="monthly">Tháng</button>
+<select id="date" aria-label="Ngày lấy dữ liệu"></select></div>
+<div class="bar">
+<input type="search" id="q" placeholder="Tìm theo tên hoặc mô tả">
+<select id="group" aria-label="Nhóm"></select><select id="lang" aria-label="Ngôn ngữ"></select>
+<label><input type="checkbox" id="agentOnly" checked> Chỉ repo agent</label></div>
+<div id="list"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), OTHER = "Ngoài chủ đề agent";
+let index = {}, period = "daily", repos = [], previous = null, request = 0;
+const get = async url => { const r = await fetch(url, {cache: "no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); };
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+function options(select, label, values) {
+  const old = select.value;
+  select.replaceChildren(new Option(label, ""), ...values.map(v => new Option(v, v)));
+  if (values.includes(old)) select.value = old;
+}
+function render() {
+  const q = $("q").value.toLowerCase();
+  const rows = repos.filter(r => (!$("agentOnly").checked || r.group !== OTHER)
+    && (!$("group").value || r.group === $("group").value)
+    && (!$("lang").value || r.language === $("lang").value)
+    && `${r.name} ${r.description}`.toLowerCase().includes(q));
+  $("list").replaceChildren(...rows.map(r => {
+    const card = el("article"), head = el("div"), link = el("a", r.name);
+    link.href = "https://github.com/" + r.name; link.target = "_blank"; link.rel = "noopener";
+    head.append(el("span", `#${r.rank} `, "mut"), link, el("span", r.group, "tag"));
+    if (previous && !previous.has(r.name)) head.append(el("span", "Mới", "tag"));
+    card.append(head, el("p", r.description),
+      el("div", [r.language, `★ ${r.stars.toLocaleString("vi")}`, `+${r.gained.toLocaleString("vi")} trong kỳ`].filter(Boolean).join(" · "), "mut"));
+    return card;
+  }));
+  if (!rows.length && repos.length) $("list").append(el("p", "Không có repo khớp bộ lọc. Thử bỏ chọn “Chỉ repo agent”.", "mut"));
+}
+async function load() {
+  const mine = ++request, dates = index[period] || [], date = $("date").value || dates[0];
+  repos = []; previous = null;
+  if (!date) { $("status").textContent = "Chưa có dữ liệu. Hãy chạy workflow “crawl” trên GitHub Actions."; return render(); }
+  try {
+    const older = dates[dates.indexOf(date) + 1];
+    const [now, before] = await Promise.all([get(`data/history/${period}/${date}.json`), older ? get(`data/history/${period}/${older}.json`) : null]);
+    if (mine !== request) return;
+    repos = now.repos; previous = before && new Set(before.repos.map(r => r.name));
+    $("status").textContent = `Cập nhật ${new Date(now.updated_at).toLocaleString("vi")} · ${repos.length} repo`;
+    options($("group"), "Mọi nhóm", [...new Set(repos.map(r => r.group))].sort());
+    options($("lang"), "Mọi ngôn ngữ", [...new Set(repos.map(r => r.language).filter(Boolean))].sort());
+  } catch { if (mine !== request) return; $("status").textContent = "Không tải được dữ liệu."; }
+  render();
+}
+function choose(p) {
+  period = p;
+  document.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
+  $("date").replaceChildren(...(index[p] || []).map(d => new Option(d, d)));
+  load();
+}
+$("periods").addEventListener("click", e => e.target.dataset.p && choose(e.target.dataset.p));
+$("date").addEventListener("change", load);
+["q", "group", "lang", "agentOnly"].forEach(id => $(id).addEventListener("input", render));
+get("data/index.json").catch(() => ({})).then(i => { index = i; choose("daily"); });
+</script>
+</body></html>
