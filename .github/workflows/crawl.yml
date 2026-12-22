@@ -30,6 +30,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "data: cập nhật trending"
+          # Lần chạy khác có thể vừa đẩy commit mới: rebase lên nhánh mới nhất,
+          # dữ liệu vừa cào (theirs trong rebase) được ưu tiên khi trùng file.
+          git pull --rebase -X theirs origin main
           git push
       - run: mkdir _site && cp -r site/. _site/ && cp -r data _site/data
       - uses: actions/upload-pages-artifact@v3
