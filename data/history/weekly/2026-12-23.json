@@ -1,13 +1,13 @@
 {
  "date": "2026-12-23",
- "updated_at": "2026-12-23T01:12:32+07:00",
+ "updated_at": "2026-12-23T01:17:25+07:00",
  "repos": [
   {
    "rank": 1,
    "name": "Leonxlnx/cinetic",
    "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
    "language": "TypeScript",
-   "stars": 10185,
+   "stars": 10186,
    "forks": 629,
    "gained": 6203,
    "group": "Coding agent"
@@ -27,7 +27,7 @@
    "name": "shanraisshan/claude-code-best-practice",
    "description": "from vibe coding to agentic engineering - practice makes claude perfect",
    "language": "HTML",
-   "stars": 75106,
+   "stars": 75107,
    "forks": 7272,
    "gained": 4857,
    "group": "Agent khác"
@@ -47,7 +47,7 @@
    "name": "deepseek-ai/3FS",
    "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
    "language": "C++",
-   "stars": 12034,
+   "stars": 12035,
    "forks": 1290,
    "gained": 830,
    "group": "Ngoài chủ đề agent"
@@ -67,7 +67,7 @@
    "name": "Ray-lea/Argus",
    "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
    "language": "Rust",
-   "stars": 32664,
+   "stars": 32667,
    "forks": 1084,
    "gained": 11237,
    "group": "Ngoài chủ đề agent"
@@ -87,7 +87,7 @@
    "name": "twobirdsfly/Hentai-Park",
    "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
    "language": "TypeScript",
-   "stars": 24314,
+   "stars": 24315,
    "forks": 2368,
    "gained": 9060,
    "group": "Ngoài chủ đề agent"
@@ -97,7 +97,7 @@
    "name": "fastrepl/anarlog",
    "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
    "language": "Rust",
-   "stars": 13099,
+   "stars": 13100,
    "forks": 999,
    "gained": 2079,
    "group": "Ngoài chủ đề agent"
@@ -107,8 +107,8 @@
    "name": "mattpocock/skills",
    "description": "Skills for Real Engineers. Straight from my .agents directory.",
    "language": "Shell",
-   "stars": 355313,
-   "forks": 30087,
+   "stars": 355318,
+   "forks": 30088,
    "gained": 7815,
    "group": "Skill & cấu hình"
   },
@@ -117,7 +117,7 @@
    "name": "commaai/openpilot",
    "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
    "language": "Python",
-   "stars": 66531,
+   "stars": 66532,
    "forks": 11686,
    "gained": 2104,
    "group": "Ngoài chủ đề agent"
@@ -137,7 +137,7 @@
    "name": "0x4m4/hexstrike-ai",
    "description": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
    "language": "Python",
-   "stars": 16386,
+   "stars": 16387,
    "forks": 3355,
    "gained": 1794,
    "group": "Công cụ, web & MCP"
@@ -147,7 +147,7 @@
    "name": "HKUDS/Vibe-Trading",
    "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
    "language": "Python",
-   "stars": 42286,
+   "stars": 42288,
    "forks": 6743,
    "gained": 1452,
    "group": "Agent khác"
