@@ -1,13 +1,13 @@
 {
  "date": "2026-12-23",
- "updated_at": "2026-12-23T00:49:55+07:00",
+ "updated_at": "2026-12-23T00:51:51+07:00",
  "repos": [
   {
    "rank": 1,
    "name": "Leonxlnx/cinetic",
    "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
    "language": "TypeScript",
-   "stars": 10167,
+   "stars": 10166,
    "forks": 629,
    "gained": 6203,
    "group": "Coding agent"
@@ -27,7 +27,7 @@
    "name": "shanraisshan/claude-code-best-practice",
    "description": "from vibe coding to agentic engineering - practice makes claude perfect",
    "language": "HTML",
-   "stars": 75100,
+   "stars": 75099,
    "forks": 7272,
    "gained": 4857,
    "group": "Agent khác"
@@ -47,7 +47,7 @@
    "name": "deepseek-ai/3FS",
    "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
    "language": "C++",
-   "stars": 12031,
+   "stars": 12030,
    "forks": 1288,
    "gained": 830,
    "group": "Ngoài chủ đề agent"
@@ -67,7 +67,7 @@
    "name": "Ray-lea/Argus",
    "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
    "language": "Rust",
-   "stars": 32649,
+   "stars": 32647,
    "forks": 1083,
    "gained": 11237,
    "group": "Ngoài chủ đề agent"
@@ -107,7 +107,7 @@
    "name": "mattpocock/skills",
    "description": "Skills for Real Engineers. Straight from my .agents directory.",
    "language": "Shell",
-   "stars": 355304,
+   "stars": 355303,
    "forks": 30083,
    "gained": 7815,
    "group": "Skill & cấu hình"
@@ -157,7 +157,7 @@
    "name": "HKUDS/Vibe-Trading",
    "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
    "language": "Python",
-   "stars": 42275,
+   "stars": 42274,
    "forks": 6743,
    "gained": 1452,
    "group": "Agent khác"
